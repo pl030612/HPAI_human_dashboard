@@ -4,80 +4,154 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>文獻情報 · 禽流感人類疫情平台</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+TC:wght@400;500&family=Noto+Serif+TC:wght@500;600&display=swap" rel="stylesheet" />
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
-  <link href="css/style.css?v=mxr77ccx" rel="stylesheet" />
+  <link href="css/style.css?v=mxra9nja" rel="stylesheet" />
 </head>
 <body>
-  <nav class="navbar navbar-expand-lg border-bottom sticky-top bg-body">
-    <div class="container-fluid px-4">
-      <span class="navbar-brand mb-0">
-        <strong>禽流感人類疫情平台</strong>
-        <span class="text-secondary d-none d-md-inline"> · HPAI Human Surveillance</span>
-      </span>
-      <ul class="nav nav-pills ms-3 me-auto">
-        <li class="nav-item"><a class="nav-link" href="index.html" data-i18n="nav_dashboard">監測儀表板</a></li>
-        <li class="nav-item"><a class="nav-link active" href="literature.html" data-i18n="nav_literature">文獻情報</a></li>
-      </ul>
-      <span class="small text-secondary me-3 text-nowrap d-none d-md-inline" id="lit-freshness"></span>
-      <span class="small text-secondary me-3 text-nowrap" id="lit-count"></span>
-      <button class="btn btn-sm btn-outline-secondary" id="lang-toggle">EN</button>
-    </div>
-  </nav>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="i-overview" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></g></symbol>
+      <symbol id="i-book" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4.5h6a2.5 2.5 0 0 1 2 2.3V20a2 2 0 0 0-2-1.6H4z"/><path d="M20 4.5h-6a2.5 2.5 0 0 0-2 2.3V20a2 2 0 0 1 2-1.6h6z"/></g></symbol>
+      <symbol id="i-search" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></g></symbol>
+      <symbol id="i-net" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="5" r="2.2"/><circle cx="5" cy="17" r="2.2"/><circle cx="19" cy="17" r="2.2"/><path d="M10.6 6.9L6.4 15M13.4 6.9l4.2 8.1M7.2 17h9.6"/></g></symbol>
+      <symbol id="i-globe" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.6 3 2.6 15 0 18-2.6-3-2.6-15 0-18z"/></g></symbol>
+      <symbol id="i-scope" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10.5 4.2l3.8 1.9-3 5.6-3.8-1.9z"/><path d="M12 15.5a4.5 4.5 0 0 0 4-4.4"/><path d="M11 15.5v3.5"/><path d="M7 19h10"/></g></symbol>
+      <symbol id="i-list" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></g></symbol>
+    </defs>
+  </svg>
 
-  <main class="container-fluid px-4 py-4">
-    <div class="row g-3 mb-3">
-      <div class="col-md-5">
-        <div class="input-group">
-          <select class="form-select flex-grow-0" style="width:auto" id="scope">
-            <option value="all" data-i18n="scope_all">全部欄位</option>
-            <option value="title" data-i18n="scope_title">標題</option>
-            <option value="subtype" data-i18n="scope_subtype">亞型</option>
-            <option value="region_label" data-i18n="scope_region">國別</option>
-            <option value="study_type" data-i18n="scope_study">研究類型</option>
-            <option value="exposure" data-i18n="scope_exposure">暴露源</option>
-            <option value="findings" data-i18n="scope_findings">關鍵發現</option>
-          </select>
-          <input type="search" class="form-control" id="q" data-i18n-ph="q_placeholder" placeholder="搜尋文獻…" />
-        </div>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="side-brand">
+        <span class="bt">HPAI SURVEILLANCE</span>
+        <span class="bs">SOURCE · PATHWAY · HUMAN HOST</span>
       </div>
-      <div class="col-md-4"><select class="form-select" id="aspect-filter"></select></div>
-      <div class="col-md-3"><select class="form-select" id="country-filter"></select></div>
-    </div>
+      <nav class="side-nav" id="side-nav" aria-label="章節導覽">
+        <span class="grp" data-i18n="nav_group_pages">頁面</span>
+        <a href="index.html" class="page-link-item" title="監測儀表板"><svg class="ic"><use href="#i-overview"/></svg><span class="tx"><span data-i18n="nav_dashboard">監測儀表板</span><span class="en">Dashboard</span></span></a>
+        <a href="literature.html" class="page-link-item active" title="文獻情報"><svg class="ic"><use href="#i-book"/></svg><span class="tx"><span data-i18n="nav_literature">文獻情報</span><span class="en">Literature</span></span></a>
+        <span class="grp" data-i18n="nav_group_sections">章節</span>
+        <a href="#lit-search" data-sec="lit-search" title="搜尋與篩選"><svg class="ic"><use href="#i-search"/></svg><span class="tx"><span data-i18n="nav_lit_search">搜尋與篩選</span><span class="en">Search</span></span></a>
+        <a href="#lit-network" data-sec="lit-network" title="關鍵字共現網絡"><svg class="ic"><use href="#i-net"/></svg><span class="tx"><span data-i18n="nav_lit_network">關鍵字網絡</span><span class="en">Keyword Network</span></span></a>
+        <a href="#lit-domains" data-sec="lit-domains" title="研究面向分布"><svg class="ic"><use href="#i-scope"/></svg><span class="tx"><span data-i18n="nav_domains">研究面向</span><span class="en">Research Domains</span></span></a>
+        <a href="#lit-map" data-sec="lit-map" title="研究地點分布"><svg class="ic"><use href="#i-globe"/></svg><span class="tx"><span data-i18n="nav_lit_map">研究地點</span><span class="en">Study Locations</span></span></a>
+        <a href="#lit-results" data-sec="lit-results" title="文獻清單"><svg class="ic"><use href="#i-list"/></svg><span class="tx"><span data-i18n="nav_lit_results">文獻清單</span><span class="en">Results</span></span></a>
+      </nav>
+      <div class="side-foot">
+        <div class="t" data-i18n="side_foot_t">Evidence-led monitoring</div>
+        <div class="s" data-i18n="side_foot_s">資料可追溯 · 研究可檢核</div>
+      </div>
+    </aside>
 
-    <div id="active-chips" class="mb-3 d-flex flex-wrap gap-2 align-items-center"></div>
+    <div class="app-main">
+      <div class="topbar">
+        <span class="crumb"><span data-i18n="brand_short">禽流感人類疫情平台</span> / <b data-i18n="nav_literature">文獻情報</b></span>
+        <span class="spacer"></span>
+        <span class="meta-chip" id="lit-freshness"></span>
+        <span class="meta-chip" id="lit-count"></span>
+        <button class="btn-ghost" id="lang-toggle">EN</button>
+      </div>
 
-    <div class="row g-3">
-      <div class="col-lg-7">
-        <div class="card mb-3">
-          <div class="card-body">
-            <div class="d-flex justify-content-between align-items-baseline mb-2">
-              <h3 class="h6 mb-0" data-i18n="net_title">關鍵字共現網絡</h3>
-              <span class="small text-secondary" data-i18n="net_hint">點節點＝串聯篩選 · 大小＝文獻數</span>
+      <header class="hero">
+        <div class="eyebrow" data-i18n="hero_eyebrow_lit">RESEARCH INTELLIGENCE · EVIDENCE BASE</div>
+        <h1 data-i18n="hero_title_lit">文獻情報檢索</h1>
+        <p class="sub" data-i18n="hero_sub_lit">以領域詞庫歸一關鍵字，支援欄位搜尋、共現網絡與研究地點串聯篩選，供監測訊號回溯研究證據。</p>
+      </header>
+
+      <main class="page-body">
+        <section class="sec" id="lit-search">
+          <div class="sec-head">
+            <h2 data-i18n="nav_lit_search">搜尋與篩選</h2>
+            <span class="en">Search &amp; filters</span>
+          </div>
+          <div class="card"><div class="card-body">
+            <div class="row g-3">
+              <div class="col-md-5">
+                <div class="input-group">
+                  <select class="form-select flex-grow-0" style="width:auto" id="scope" aria-label="搜尋欄位">
+                    <option value="all" data-i18n="scope_all">全部欄位</option>
+                    <option value="title" data-i18n="scope_title">標題</option>
+                    <option value="subtype" data-i18n="scope_subtype">亞型</option>
+                    <option value="region_label" data-i18n="scope_region">國別</option>
+                    <option value="study_type" data-i18n="scope_study">研究類型</option>
+                    <option value="exposure" data-i18n="scope_exposure">暴露源</option>
+                    <option value="findings" data-i18n="scope_findings">關鍵發現</option>
+                  </select>
+                  <input type="search" class="form-control" id="q" data-i18n-ph="q_placeholder" placeholder="搜尋文獻…" aria-label="搜尋文獻" />
+                </div>
+              </div>
+              <div class="col-md-4"><select class="form-select" id="aspect-filter" aria-label="研究面向"></select></div>
+              <div class="col-md-3"><select class="form-select" id="country-filter" aria-label="國別"></select></div>
             </div>
-            <div id="network"></div>
-            <div id="net-legend" class="d-flex flex-wrap gap-2 mt-2 small"></div>
+            <div id="active-chips" class="mt-3 d-flex flex-wrap gap-2 align-items-center"></div>
+          </div></div>
+        </section>
+
+        <div class="row g-3">
+          <div class="col-lg-7">
+            <section class="sec mb-3" id="lit-network">
+              <div class="sec-head">
+                <h2 data-i18n="net_title">關鍵字共現網絡</h2>
+                <span class="sp"></span>
+                <span class="en" data-i18n="net_hint">點節點＝串聯篩選 · 大小＝文獻數</span>
+              </div>
+              <div class="card"><div class="card-body">
+                <div id="network"></div>
+                <div id="net-legend" class="legend-row mt-2"></div>
+              </div></div>
+            </section>
+
+            <section class="sec mb-3" id="lit-domains">
+              <div class="sec-head">
+                <h2 data-i18n="aspect_chart_title">文獻研究面向分布（A–J）</h2>
+                <span class="sp"></span>
+                <span class="en" id="domains-hint"></span>
+              </div>
+              <div class="card"><div class="card-body">
+                <div style="position:relative; height:320px">
+                  <canvas id="aspectChart" role="img" aria-label="各研究面向文獻數長條圖"></canvas>
+                </div>
+              </div></div>
+            </section>
+
+            <section class="sec" id="lit-map">
+              <div class="sec-head">
+                <h2 data-i18n="map2_title">研究地點分布</h2>
+                <span class="sp"></span>
+                <span class="en" data-i18n="map2_hint">點國家＝篩選該國文獻</span>
+              </div>
+              <div class="card"><div class="card-body">
+                <div id="map"></div>
+              </div></div>
+            </section>
+          </div>
+
+          <div class="col-lg-5">
+            <section class="sec" id="lit-results">
+              <div class="sec-head">
+                <h2 data-i18n="nav_lit_results">文獻清單</h2>
+                <span class="en">Results</span>
+              </div>
+              <div id="results"></div>
+            </section>
           </div>
         </div>
-        <div class="card">
-          <div class="card-body">
-            <div class="d-flex justify-content-between align-items-baseline mb-2">
-              <h3 class="h6 mb-0" data-i18n="map2_title">研究地點分布</h3>
-              <span class="small text-secondary" data-i18n="map2_hint">點國家＝篩選該國文獻</span>
-            </div>
-            <div id="map"></div>
-          </div>
-        </div>
-      </div>
-      <div class="col-lg-5"><div id="results"></div></div>
-    </div>
 
-    <footer class="text-secondary small border-top pt-3 mt-4">
-      <span id="lit-count-footer"></span>　·　<span id="lit-freshness-footer"></span>　·　<span data-i18n="footer_lit">關鍵字經領域詞庫歸一（同義詞合併、中英雙語）· 資料源 build-all.mjs</span>
-    </footer>
-  </main>
+        <footer class="site-foot">
+          <p class="mb-0">
+            <span id="lit-count-footer"></span>　·　<span id="lit-freshness-footer"></span>　·　<span data-i18n="footer_lit">關鍵字經領域詞庫歸一（同義詞合併、中英雙語）· 資料源 build-all.mjs</span>
+          </p>
+        </footer>
+      </main>
+    </div>
+  </div>
 
   <script src="https://cdn.jsdelivr.net/npm/d3@7.8.5/dist/d3.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
-  <script type="module" src="js/literature.js?v=mxr77ccx"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script type="module" src="js/literature.js?v=mxra9nja"></script>
 </body>
 </html>

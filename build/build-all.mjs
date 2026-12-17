@@ -31,6 +31,7 @@ const kpi = JSON.parse(readFileSync(join(lexDir, 'surveillance-kpi.json'), 'utf8
 const cases = JSON.parse(readFileSync(join(lexDir, 'cases-by-country.json'), 'utf8'));
 const changelog = JSON.parse(readFileSync(join(lexDir, 'changelog.json'), 'utf8'));
 const alertRules = JSON.parse(readFileSync(join(lexDir, 'alert-rules.json'), 'utf8'));
+const quarterlyEn = JSON.parse(readFileSync(join(lexDir, 'quarterly-en.json'), 'utf8'));
 
 const resolver = new Map();
 for (const t of lexicon.terms) {
@@ -121,14 +122,30 @@ const geo = {
   note: 'paper_count = 文獻密度（scope=country 才落點）；region/global/none 見 scope_tally 另計。人類病例 by-country choropleth 需 WHO 分國資料，尚待結構化。'
 };
 
+// xlsx 的日期欄會讀成序號（1899-12-30 起算的天數），前端要顯示就得先轉成 YYYY-MM-DD
+const excelDate = n => new Date(Math.round((n - 25569) * 86400000)).toISOString().slice(0, 10);
 const qRows = utils.sheet_to_json(wb.Sheets['季度監測'], { header: 1, defval: '' });
 const qHeader = qRows[0].map(h => String(h).trim());
 const quarterly = [];
 for (let r = 1; r < qRows.length; r++) {
   if (!String(qRows[r][0] || '').trim()) continue;
   const obj = {};
-  qHeader.forEach((h, i) => { obj[h] = String(qRows[r][i] || '').trim(); });
+  qHeader.forEach((h, i) => {
+    const v = qRows[r][i];
+    obj[h] = (h === '出刊日' && typeof v === 'number') ? excelDate(v) : String(v || '').trim();
+  });
   quarterly.push(obj);
+}
+// 季別新→舊排序，前端一律取第 [0] 筆當「本季概況」；
+// xlsx 是逐季往下追加（舊在前），不排序會永遠停在最舊那一季。
+quarterly.sort((a, b) => String(b['季別']).localeCompare(String(a['季別']), 'en'));
+// xlsx 主檔只有中文，英文對照另存 lexicon/quarterly-en.json，於此併入；
+// 缺該季翻譯時 en 為空物件，前端回退顯示中文原文（不自動翻譯）。
+const missingEn = [];
+for (const row of quarterly) {
+  const en = quarterlyEn.quarters[row['季別']] || {};
+  if (!quarterlyEn.quarters[row['季別']]) missingEn.push(row['季別']);
+  row.en = en;
 }
 // lastUpdated 自動抓 build 當下日期，避免每次手動改資料忘了同步更新畫面上的日期顯示
 // （asOf 保留原意＝該季xlsx資料截止/彙整日期，兩者概念不同，不互相覆蓋）
@@ -181,7 +198,7 @@ console.log('\n=== build-all 完成 ===');
 console.log(`papers.json      : ${papers.length} 筆文獻（文獻庫更新日期 ${litMeta.lastUpdated}${papersChanged ? '，本次有變動' : '，本次無變動'}）`);
 console.log(`network.json     : ${nodes.length} 節點 / ${edges.length} 邊`);
 console.log(`geo.json         : ${geo.by_country.length} 國家落點；scope ${JSON.stringify(scopeTally)}`);
-console.log(`surveillance.json: KPI + ${quarterly.length} 季`);
+console.log(`surveillance.json: KPI + ${quarterly.length} 季${missingEn.length ? `（[!] 缺英文對照：${missingEn.join('、')}）` : '，英文對照齊全'}`);
 console.log(`cases.json       : ${cases.rows.length} 國病例（總 ${cases._meta.total_cases}）`);
 console.log(`sources.json     : ${sources.sources.length} 來源`);
 console.log(`lexicon.json     : ${lexicon.terms.length} 詞條 (複製)`);

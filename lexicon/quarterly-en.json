@@ -1,0 +1,28 @@
+{
+  "_meta": {
+    "purpose": "季度監測分頁的英文對照。xlsx 主檔只有中文，英文由季度深報人工翻譯後放在這裡，build 併入 surveillance.json 的 quarterly[].en。鍵＝季別，值＝欄位名對應英文；缺漏時前端回退顯示中文原文，不自動翻譯。",
+    "updated": "2026-12-17",
+    "note_zh": "新增季別時請一併補這裡，否則英文版該季會顯示中文原文。",
+    "note_en": "When a new quarter is added, add its translation here as well; otherwise the English view falls back to the Chinese original."
+  },
+  "quarters": {
+    "2026 Q3": {
+      "新增人類個案(國別/年齡/暴露源/亞型/結局)": "H5N1: Cambodia 1 (9-month-old girl / backyard poultry / clade 2.3.2.1 / hospitalised, no death reported); Bangladesh 1 (child, Rangpur / household ducks and chickens / sequencing pending, 2.3.2.1a common in the region / hospitalised, improving); Cambodia 1 (man aged 49 / sick and dead farm chickens / 2.3.2.1e reassortant / hospitalised); plus a Sylhet child in Bangladesh recorded retrospectively (onset in Q2, entered the WHO table in Q3). H9N2: China 11 (mostly mild illness in young children / live poultry). Taiwan: none (local H5N1 0 / local all-subtype 1 / 5 including imported).",
+      "全球累計": "1,003 cases / 479 deaths (WHO, since 2003; 2026-09-06 edition)",
+      "新哺乳類宿主": "ECDC: first H5 detection in farmed American mink in the United States (new host); in Australia H5 spilled over to terrestrial carnivores and marine mammals; EID confirmed that genotype D1.2 can infect swine experimentally (subclinical, systemic).",
+      "關鍵突變": "D1.2 carries 16 mammalian-adaptation markers: the PB2 L89V/G309D/T339K/R477G/I495V/A676T combination (compensating for E627K), plus PB1-F2 N66S.",
+      "地理擴散事件": "Off-season H5N1 in Taiwan: a quail farm in Changhua in June and a guinea fowl farm in Dayuan, Taoyuan in September (2,616 birds culled); wild-bird H5N1 detections in Australia rose from 20 to 102 (mainly South Australia, none in poultry); the Asian 2.3.2.1 and American 2.3.4.4b axes continue to co-circulate.",
+      "對本土參數的意涵": "Add a September-to-November shoulder weight to the seasonal window; set V(i) for Taiwanese nodes on a 2.3.4.4b basis; 0/122 seroconversion among local occupational contacts (exposure is not infection, so add a PPE correction); add H9N2 to all-subtype background monitoring; reserve a swine-premises node in the model.",
+      "主要來源": "WHO cumulative table (6 Sep) / WHO HAI / ECDC Jun-Aug overview / EID 32(8) / IRV 2026 / Taipei Times / Taiwan CDC"
+    },
+    "2026 Q2": {
+      "新增人類個案(國別/年齡/暴露源/亞型/結局)": "Bangladesh 1 (child / household poultry / 2.3.2.1a); Cambodia 1 (adult / poultry / 2.3.2.1e / died)",
+      "全球累計": "1,000 (since 2003)",
+      "新哺乳類宿主": "None (the US dairy-cattle B3.13 axis continues)",
+      "關鍵突變": "PB2 M631L, PA K497R, PB2 D740N (convergent)",
+      "地理擴散事件": "The Asian 2.3.2.1 and American 2.3.4.4b axes continue to co-circulate.",
+      "對本土參數的意涵": "Genotype tiers must include 2.3.2.1 (severe cases in Asia); poultry remains the main exposure source; add D740N to the watch list.",
+      "主要來源": "CDC / WHO / Nat Commun 2026"
+    }
+  }
+}

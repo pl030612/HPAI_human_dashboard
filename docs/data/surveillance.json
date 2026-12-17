@@ -104,17 +104,6 @@
   ],
   "quarterly": [
     {
-      "季別": "2026 Q2",
-      "新增人類個案(國別/年齡/暴露源/亞型/結局)": "孟加拉1(兒童/住家禽/2.3.2.1a); 柬埔寨1(成人/家禽/2.3.2.1e/死亡)",
-      "全球累計": "1,000(自2003)",
-      "新哺乳類宿主": "無新增(美國乳牛B3.13軸持續)",
-      "關鍵突變": "PB2 M631L, PA K497R, PB2 D740N(趨同)",
-      "地理擴散事件": "亞洲2.3.2.1與美洲2.3.4.4b兩軸並存",
-      "對本土參數的意涵": "基因型分層須含2.3.2.1(亞洲重症); 暴露源以家禽為主; 新增D740N監測",
-      "主要來源": "CDC/WHO/Nat Commun 2026",
-      "出刊日": "46210"
-    },
-    {
       "季別": "2026 Q3",
       "新增人類個案(國別/年齡/暴露源/亞型/結局)": "H5N1: 柬埔寨1(9月齡女嬰/住家家禽/2.3.2.1系/住院未死); 孟加拉1(Rangpur兒童/住家鴨雞/待定序,區域常見2.3.2.1a/住院改善); 柬埔寨1(49歲男/禽場病死雞/2.3.2.1e重組/住院); 補記孟加拉Sylhet病童(Q2發病,Q3入WHO表). H9N2: 中國11例(多幼童輕症/活禽). 台灣: 無新增(H5N1本土0/全亞型本土1/含境外5)",
       "全球累計": "1,003例/479死(WHO自2003, 2026-09-06版)",
@@ -123,7 +112,36 @@
       "地理擴散事件": "台灣非典型季節H5N1: 6月彰化鵪鶉場, 9月桃園大園珠雞場(撲殺2,616); 澳洲本土野鳥H5N1檢出20→102(南澳為主, 家禽未檢出); 亞洲2.3.2.1與美洲2.3.4.4b兩軸並存",
       "對本土參數的意涵": "季節窗加9-11月肩期權重; 台灣節點V(i)以2.3.4.4b為基準; 本土職業接觸者血清轉換0/122(暴露≠感染,加PPE修正); H9N2列入全亞型背景監測; 預留豬場節點",
       "主要來源": "WHO累計表9/6版/WHO HAI/ECDC 6-8月總覽/EID 32(8)/IRV 2026/Taipei Times/疾管署",
-      "出刊日": "46296"
+      "出刊日": "2026-10-01",
+      "en": {
+        "新增人類個案(國別/年齡/暴露源/亞型/結局)": "H5N1: Cambodia 1 (9-month-old girl / backyard poultry / clade 2.3.2.1 / hospitalised, no death reported); Bangladesh 1 (child, Rangpur / household ducks and chickens / sequencing pending, 2.3.2.1a common in the region / hospitalised, improving); Cambodia 1 (man aged 49 / sick and dead farm chickens / 2.3.2.1e reassortant / hospitalised); plus a Sylhet child in Bangladesh recorded retrospectively (onset in Q2, entered the WHO table in Q3). H9N2: China 11 (mostly mild illness in young children / live poultry). Taiwan: none (local H5N1 0 / local all-subtype 1 / 5 including imported).",
+        "全球累計": "1,003 cases / 479 deaths (WHO, since 2003; 2026-09-06 edition)",
+        "新哺乳類宿主": "ECDC: first H5 detection in farmed American mink in the United States (new host); in Australia H5 spilled over to terrestrial carnivores and marine mammals; EID confirmed that genotype D1.2 can infect swine experimentally (subclinical, systemic).",
+        "關鍵突變": "D1.2 carries 16 mammalian-adaptation markers: the PB2 L89V/G309D/T339K/R477G/I495V/A676T combination (compensating for E627K), plus PB1-F2 N66S.",
+        "地理擴散事件": "Off-season H5N1 in Taiwan: a quail farm in Changhua in June and a guinea fowl farm in Dayuan, Taoyuan in September (2,616 birds culled); wild-bird H5N1 detections in Australia rose from 20 to 102 (mainly South Australia, none in poultry); the Asian 2.3.2.1 and American 2.3.4.4b axes continue to co-circulate.",
+        "對本土參數的意涵": "Add a September-to-November shoulder weight to the seasonal window; set V(i) for Taiwanese nodes on a 2.3.4.4b basis; 0/122 seroconversion among local occupational contacts (exposure is not infection, so add a PPE correction); add H9N2 to all-subtype background monitoring; reserve a swine-premises node in the model.",
+        "主要來源": "WHO cumulative table (6 Sep) / WHO HAI / ECDC Jun-Aug overview / EID 32(8) / IRV 2026 / Taipei Times / Taiwan CDC"
+      }
+    },
+    {
+      "季別": "2026 Q2",
+      "新增人類個案(國別/年齡/暴露源/亞型/結局)": "孟加拉1(兒童/住家禽/2.3.2.1a); 柬埔寨1(成人/家禽/2.3.2.1e/死亡)",
+      "全球累計": "1,000(自2003)",
+      "新哺乳類宿主": "無新增(美國乳牛B3.13軸持續)",
+      "關鍵突變": "PB2 M631L, PA K497R, PB2 D740N(趨同)",
+      "地理擴散事件": "亞洲2.3.2.1與美洲2.3.4.4b兩軸並存",
+      "對本土參數的意涵": "基因型分層須含2.3.2.1(亞洲重症); 暴露源以家禽為主; 新增D740N監測",
+      "主要來源": "CDC/WHO/Nat Commun 2026",
+      "出刊日": "2026-07-07",
+      "en": {
+        "新增人類個案(國別/年齡/暴露源/亞型/結局)": "Bangladesh 1 (child / household poultry / 2.3.2.1a); Cambodia 1 (adult / poultry / 2.3.2.1e / died)",
+        "全球累計": "1,000 (since 2003)",
+        "新哺乳類宿主": "None (the US dairy-cattle B3.13 axis continues)",
+        "關鍵突變": "PB2 M631L, PA K497R, PB2 D740N (convergent)",
+        "地理擴散事件": "The Asian 2.3.2.1 and American 2.3.4.4b axes continue to co-circulate.",
+        "對本土參數的意涵": "Genotype tiers must include 2.3.2.1 (severe cases in Asia); poultry remains the main exposure source; add D740N to the watch list.",
+        "主要來源": "CDC / WHO / Nat Commun 2026"
+      }
     }
   ]
 }

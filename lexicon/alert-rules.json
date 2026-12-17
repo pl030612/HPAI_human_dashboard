@@ -5,14 +5,16 @@
     "asOf": "2026-11-30",
     "assessed_at": "2026-12-02",
     "assessed_note_zh": "現況依 2026-12-02 哨兵輕掃（資料截止 2026-11-30）判定。",
-    "assessed_note_en": "Current levels assessed in the 2026-12-02 sentinel scan (data through 2026-11-30)."
+    "assessed_note_en": "Current levels assessed in the 2026-12-02 sentinel scan (data through 2026-11-30).",
+    "criteria_zh": "門檻為本計畫自訂，非引用官方分級制度。訂定原則有三：(1) 人類病例端採「單例即升級」，因臺灣仍處 pre-emergence 階段，任何一例本土病例都改變基線；(2) 動物端採相對基準，以近一流行季月均場數的 2 倍與 3 倍劃線，避免絕對場數隨飼養規模與通報密度失真；(3) 分子端沿用儀表板既有的突變監測清單，並以國際共識的大流行門檻（HA 受體轉為人型 α2,6 且具人傳人證據）為最高級。門檻每季深報檢討一次，任何異動記入資料版本紀錄。",
+    "criteria_en": "These thresholds are defined by this project, not taken from an official alert system. Three principles: (1) for human cases, a single case escalates, because Taiwan is still pre-emergence and any local case changes the baseline; (2) for the animal side, thresholds are relative (twice and three times the monthly mean of the latest season) so they do not drift with flock size or reporting intensity; (3) for molecular signals, the existing mutation watch list is reused, with the internationally recognized pandemic threshold (HA switch to human-type a2,6 plus human-to-human transmission) as the top level. Thresholds are reviewed each quarter and any change is logged in the change history."
   },
   "levels": [
     {
       "code": "L1",
       "zh": "平時監測",
       "en": "Routine",
-      "color": "#198754",
+      "color": "#4F7A45",
       "action_zh": "維持每月哨兵輕掃與每季深報既有節奏，不另行通報。",
       "action_en": "Keep the monthly sentinel scan and quarterly deep review as scheduled; no extra notification."
     },
@@ -20,7 +22,7 @@
       "code": "L2",
       "zh": "加強監測",
       "en": "Heightened",
-      "color": "#fd7e14",
+      "color": "#D0AD62",
       "action_zh": "當次哨兵輕掃即時通報，不待季報；同時提前檢視對應之模型參數並記錄於資料版本紀錄。",
       "action_en": "Notify in the same sentinel scan rather than waiting for the quarterly report; review the corresponding model parameters early and log the change."
     },
@@ -28,7 +30,7 @@
       "code": "L3",
       "zh": "應變準備",
       "en": "Response readiness",
-      "color": "#dc3545",
+      "color": "#9E5148",
       "action_zh": "即時通報 PI 與合作單位，啟動情境重估與參數緊急修正，並檢附當期證據鏈。",
       "action_en": "Notify the PI and collaborating institutions immediately; start scenario re-estimation and emergency parameter revision with the supporting evidence chain."
     }
@@ -49,7 +51,9 @@
       "current_en": "0 cases (pre-emergence baseline)",
       "basis_zh": "疾管署 2026 年 11 月新聞稿無任何禽源新型A型流感人類病例。",
       "basis_en": "No novel influenza A human cases of avian origin in Taiwan CDC releases during November 2026.",
-      "sourceId": "tw_cdc_news"
+      "sourceId": "tw_cdc_news",
+      "rule_zh": "任一例本土 H5N1 即代表 pre-emergence 基線被打破，屬計畫定義的關鍵轉折，故一例即升 L2。L3 的「90 天內具關聯之多例」或「查無暴露源」，對應人傳人疑慮的流行病學判準。",
+      "rule_en": "Any single local H5N1 case breaks the pre-emergence baseline that this project is built on, so one case escalates to L2. The L3 conditions (linked cases within 90 days, or no identifiable exposure) follow standard epidemiological indicators of possible human-to-human transmission."
     },
     {
       "id": "tw_novel_flu_local",
@@ -66,7 +70,9 @@
       "current_en": "0 in the past 90 days; 1 cumulative (local H7N7, April 2026, poultry worker, recovered)",
       "basis_zh": "累計 1 例為 2026-04 首例本土 H7，事件已結案；2026 年 5 月以後無新增。",
       "basis_en": "The single cumulative case is Taiwan's first local H7 (April 2026), now closed; none since May 2026.",
-      "sourceId": "tw_cdc_news"
+      "sourceId": "tw_cdc_news",
+      "rule_zh": "沿用 2026-04 本土首例 H7N7 的實際處置經驗：單例即需即時通報，不待季報。同縣市 90 天內多例或家庭、醫療群聚才構成擴散疑慮，列 L3。",
+      "rule_en": "Based on how Taiwan's first local H7N7 case (April 2026) actually had to be handled: a single case warrants immediate notification rather than waiting for the quarterly report. Multiple cases in one county within 90 days, or a household or healthcare cluster, indicate possible spread and raise it to L3."
     },
     {
       "id": "tw_imported_case",
@@ -83,7 +89,9 @@
       "current_en": "0 in the past 12 months; 4 cumulative",
       "basis_zh": "2026-11 中國廣西於東興口岸攔檢出 1 例 H5N1（越南居民、無已知禽類暴露），顯示邊境攔檢為實際偵測管道，故本指標納入門檻設計。",
       "basis_en": "In November 2026 Guangxi, China detected an H5N1 case at the Dongxing port crossing (a Vietnam resident with no known poultry exposure), showing border screening to be a real detection channel; hence this indicator.",
-      "sourceId": "tw_cdc_news"
+      "sourceId": "tw_cdc_news",
+      "rule_zh": "依 2026-11 中國廣西東興口岸攔檢案例設計：攔檢到即代表邊境偵測管道實際作動，列 L2。單季 2 例以上，或攔檢個案查無禽類暴露史，代表來源不明的風險升高，列 L3。",
+      "rule_en": "Modelled on the November 2026 case detected at the Dongxing port crossing in Guangxi, China: a detection means the border channel has actually fired, hence L2. Two or more in a quarter, or a screened case with no poultry exposure history, point to an unidentified source and raise it to L3."
     },
     {
       "id": "tw_poultry_intensity",
@@ -100,7 +108,9 @@
       "current_en": "One farm in November 2026 (quail farm, Yanpu, Pingtung); one each in September and October (guinea fowl and goose farms, Dayuan, Taoyuan)",
       "basis_zh": "月均基準取自近一流行季 2025-09～2026-04 共 18 場、8 個月。秋冬季已連續 3 個月各 1 場，均未達月均 2 倍。",
       "basis_en": "The monthly mean comes from the latest season (Sep 2025-Apr 2026): 18 farms over 8 months. Three consecutive autumn months have had one farm each, all below twice the mean.",
-      "sourceId": "moa_aphia"
+      "sourceId": "moa_aphia",
+      "rule_zh": "以近一流行季（2025-09～2026-04）18 場、8 個月換算月均 2.25 場為基準，取 2 倍（≥5 場）為 L2、3 倍（≥7 場）為 L3。採相對基準而非絕對場數，是為了不隨飼養規模與通報密度失真；L3 另要求同期出現禽場從業者流感樣症狀，避免純動物端數量波動就升級到人類風險等級。",
+      "rule_en": "The baseline is the latest season (Sep 2025-Apr 2026): 18 farms over 8 months, a mean of 2.25 per month. L2 is twice that (5 or more in a month) and L3 three times (7 or more). A relative baseline avoids drift with flock size and reporting intensity; L3 additionally requires influenza-like illness among poultry workers, so that animal-side fluctuation alone does not escalate a human-risk level."
     },
     {
       "id": "tw_isolate_marker",
@@ -117,7 +127,9 @@
       "current_en": "No published marker comparison for Taiwanese isolates; internationally, four US human samples in November 2026 carried PB2 M631L, an existing B3.13 marker rather than a new one",
       "basis_zh": "本土定序尚未常態化上傳國際資料庫並比對標記，屬計畫已列之研究缺口；本指標現況為「無資料」而非「陰性」。",
       "basis_en": "Taiwanese sequencing is not yet routinely uploaded to international databases and compared against the marker list, a research gap already identified; this indicator currently reads as no data rather than negative.",
-      "sourceId": "journals_molecular"
+      "sourceId": "journals_molecular",
+      "rule_zh": "監測清單沿用儀表板既有的 PB2 E627K／D701N／M631L／D740N、PA K497R 與 HA α2,6 項目，不另立標準。國際新增標記或既有標記出現於新宿主、新基因型列 L2；要在臺灣分離株檢出才升 L3，對應「本土風險優先」的整體設計。",
+      "rule_en": "The watch list reuses the dashboard's existing items (PB2 E627K/D701N/M631L/D740N, PA K497R and the HA a2,6 switch) rather than defining a separate standard. A new marker internationally, or an existing one in a new host or genotype, is L2; detection in a Taiwanese isolate is required for L3, consistent with the Taiwan-first design."
     },
     {
       "id": "tw_mammal_detection",
@@ -134,7 +146,9 @@
       "current_en": "No mammalian detection reported in Taiwan",
       "basis_zh": "國際對照：2026 Q3 美國圈養水貂首報 H5；EID 研究顯示 2.3.4.4b D1.2 可在實驗豬隻造成亞臨床全身性感染，故豬場列為模型預留節點（目前權重 0）。國際項目為佐證，本指標之監測來源為防檢署。",
       "basis_en": "International reference: first H5 report in farmed mink in the US (2026 Q3); an EID study shows 2.3.4.4b genotype D1.2 can cause subclinical systemic infection in experimental swine, so swine premises are reserved as a model node (weight 0 for now). The international items are supporting evidence; the monitoring source for this indicator is APHIA.",
-      "sourceId": "moa_ai_news"
+      "sourceId": "moa_ai_news",
+      "rule_zh": "野生哺乳類或伴侶動物檢出屬偶發外溢，列 L2。豬、牛等家畜場域代表可能的放大宿主與職業暴露介面（對應模型中預留、目前權重 0 的豬場節點），直接列 L3。",
+      "rule_en": "Detection in a wild mammal or companion animal is sporadic spillover and sits at L2. Swine or cattle premises represent a possible amplifying host and an occupational exposure interface (matching the swine node reserved in the model at weight 0), so they go straight to L3."
     },
     {
       "id": "ha_receptor_switch",
@@ -151,7 +165,9 @@
       "current_en": "Not crossed",
       "basis_zh": "截至 2026-11 無同儕審查證據顯示受體偏好已轉為人型；WHO 自 2007 年後未見 H5N1 人傳人。",
       "basis_en": "As of November 2026 no peer-reviewed evidence shows a shift to human-type receptor preference; WHO has recorded no H5N1 human-to-human transmission since 2007.",
-      "sourceId": "journals_molecular"
+      "sourceId": "journals_molecular",
+      "rule_zh": "沿用國際共識的大流行關鍵門檻：受體偏好轉為人型 α2,6 並出現人傳人證據。此為七項指標中唯一不以臺灣為判定範圍者，因為一旦跨越即為全球性事件。",
+      "rule_en": "This reuses the internationally recognized pandemic threshold: a shift in receptor preference to human-type a2,6 together with evidence of human-to-human transmission. It is the only one of the seven indicators not scoped to Taiwan, because crossing it would be a global event."
     }
   ],
   "watch_note": {

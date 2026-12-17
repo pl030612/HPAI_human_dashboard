@@ -1,7 +1,8 @@
 import { initI18n, applyStatic, wireLangToggle, t, trMap, pick, catLabel, getLang } from './i18n.js';
 import { BUILD_VERSION } from './build-version.js';
+import { wireNav } from './nav.js';
 
-const d3 = window.d3, topojson = window.topojson;
+const d3 = window.d3, topojson = window.topojson, Chart = window.Chart;
 const load = f => fetch('data/' + f + '?v=' + BUILD_VERSION).then(r => r.json());
 await initI18n();
 const [papers, net, lexicon, geo, litMeta] = await Promise.all([
@@ -16,7 +17,18 @@ const nextQuarterly = asOf => {
 };
 
 const term = new Map(lexicon.terms.map(t => [t.canonical, t]));
-const catColor = { subtype: '#2a78d6', clade: '#4a3aa7', mutation: '#e34948', host: '#1baf7a', exposure: '#eda100', method: '#888780', theme: '#e87ba4' };
+const cssVar = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const C = {
+  primary: cssVar('--primary'), primaryDark: cssVar('--primary-dark'), secondary: cssVar('--secondary'),
+  surface: cssVar('--surface'), surfaceMuted: cssVar('--surface-muted'), inkMuted: cssVar('--ink-muted')
+};
+// 七類詞條用同一暖色家族內可區辨的色相，與 theme.colors 一致
+const catColor = {
+  subtype: '#596449', clade: '#4E6A7D', mutation: '#9E5148', host: '#6F8F6A',
+  exposure: '#C6A66A', method: '#8C8A7E', theme: '#9B6B86'
+};
+const softPill = (c, inner, attrs = '') =>
+  `<span class="pill-soft" ${attrs} style="background:${c}1f;border-color:${c}59"><span class="dot" style="background:${c}"></span>${inner}</span>`;
 const labelOf = c => { const tm = term.get(c); return tm ? (getLang() === 'en' ? tm.en : tm.zh) : c; };
 const state = { q: '', scope: 'all', tags: new Set(), aspect: '', country: '' };
 
@@ -45,6 +57,8 @@ const filtered = () => papers.filter(p =>
   matchText(p) && [...state.tags].every(x => p.tags.includes(x)) &&
   (!state.aspect || p.aspect === state.aspect) && (!state.country || p.iso.includes(state.country)));
 
+function applyLangClass() { document.body.classList.toggle('lang-en', getLang() === 'en'); }
+
 function renderChips() {
   const box = document.getElementById('active-chips');
   const chips = [];
@@ -53,7 +67,7 @@ function renderChips() {
   if (state.country) { const c = geo.by_country.find(x => x.iso === state.country); chips.push(['country', c ? (getLang() === 'en' ? c.en : c.zh) : state.country]); }
   [...state.tags].forEach(x => chips.push(['tag:' + x, labelOf(x), catColor[term.get(x)?.category]]));
   box.innerHTML = chips.length
-    ? chips.map(([k, label, color]) => `<span class="badge rounded-pill" role="button" data-clear="${k}" style="cursor:pointer;background:${color || '#6c757d'}">${label} ✕</span>`).join('')
+    ? chips.map(([k, label, color]) => softPill(color || C.secondary, `${label} ✕`, `role="button" data-clear="${k}"`)).join('')
       + `<button class="btn btn-sm btn-link text-decoration-none py-0" id="clear-all">${t('clear_all')}</button>`
     : `<span class="text-secondary small">${t('chips_empty')}</span>`;
 }
@@ -67,19 +81,64 @@ function renderResults() {
     document.getElementById('lit-freshness-footer').textContent = t('lit_freshness_footer', { asOf: litMeta.lastUpdated, next: nextQuarterly(litMeta.lastUpdated) });
   }
   const el = document.getElementById('results');
-  if (!list.length) { el.innerHTML = `<div class="card"><div class="card-body text-secondary small">${t('results_empty')}</div></div>`; return; }
+  if (!list.length) { el.innerHTML = `<div class="card"><div class="card-body foot-note mb-0">${t('results_empty')}</div></div>`; return; }
   el.innerHTML = list.map(p => `
-    <div class="card mb-2"><div class="card-body py-2 px-3">
+    <div class="result-card">
       <div class="d-flex justify-content-between gap-2">
-        <a href="${p.url}" target="_blank" rel="noopener" class="fw-medium text-decoration-none">${pick(p, 'title')}</a>
-        <span class="small text-secondary text-nowrap">${p.year}</span>
+        <a href="${p.url}" target="_blank" rel="noopener" class="ttl">${pick(p, 'title')}</a>
+        <span class="meta text-nowrap">${p.year}</span>
       </div>
-      <div class="small text-secondary my-1">${trMap('aspect', p.aspect)}　·　${p.subtype || '—'}　·　${trMap('region', p.region_label)}　·　${trMap('study_type', p.study_type)}</div>
-      <div class="small mb-1">${pick(p, 'findings')}</div>
+      <div class="meta">${trMap('aspect', p.aspect)}　·　${p.subtype || '—'}　·　${trMap('region', p.region_label)}　·　${trMap('study_type', p.study_type)}</div>
+      <div class="find">${pick(p, 'findings')}</div>
       <div class="d-flex flex-wrap gap-1">${p.tags.map(c =>
-        `<span class="badge rounded-pill" role="button" data-tag="${c}" style="cursor:pointer;font-weight:400;background:${catColor[term.get(c)?.category] || '#6c757d'}">${labelOf(c)}</span>`).join('')}</div>
-    </div></div>`).join('');
-  el.querySelectorAll('[data-tag]').forEach(b => b.onclick = () => { state.tags.add(b.dataset.tag); rerender(); });
+        softPill(catColor[term.get(c)?.category] || C.secondary, labelOf(c), `role="button" data-tag="${c}"`)).join('')}</div>
+    </div>`).join('');
+  el.onclick = ev => {
+    const b = ev.target.closest('[data-tag]');
+    if (!b) return;
+    state.tags.add(b.dataset.tag);
+    rerender();
+  };
+}
+
+// 研究面向分布：跟著目前篩選走（本頁所有視覺都連動），
+// 分母與篩選後篇數顯示在標題旁，避免讀者誤讀為全庫分布。
+let aspectChart = null;
+function renderDomains() {
+  const list = filtered();
+  const cnt = {};
+  for (const p of papers) { const a = p.aspect || '—'; if (a) cnt[a] = 0; }
+  for (const p of list) { const a = p.aspect || '—'; cnt[a] = (cnt[a] || 0) + 1; }
+  const rows = Object.entries(cnt).sort((a, b) => a[0].localeCompare(b[0], 'zh'));
+  document.getElementById('domains-hint').textContent = t('domains_hint', { n: list.length, total: papers.length });
+
+  const labels = rows.map(r => trMap('aspect', r[0]));
+  const values = rows.map(r => r[1]);
+  const canvas = document.getElementById('aspectChart');
+  if (aspectChart) {
+    aspectChart.data.labels = labels;
+    aspectChart.data.datasets[0].data = values;
+    aspectChart.update();
+    return;
+  }
+  const whenSized = (el, cb, n = 30) => (el.clientWidth > 0 || n <= 0) ? cb() : requestAnimationFrame(() => whenSized(el, cb, n - 1));
+  whenSized(canvas.parentElement, () => {
+    aspectChart = new Chart(canvas, {
+      type: 'bar',
+      data: { labels, datasets: [{ data: values, backgroundColor: C.primary, hoverBackgroundColor: cssVar('--accent'), borderRadius: 4, barPercentage: .78 }] },
+      options: {
+        indexAxis: 'y', responsive: true, maintainAspectRatio: false,
+        plugins: {
+          legend: { display: false },
+          tooltip: { backgroundColor: C.primaryDark, cornerRadius: 8, padding: 10, displayColors: false }
+        },
+        scales: {
+          x: { beginAtZero: true, ticks: { precision: 0, color: C.inkMuted, font: { size: 11 } }, grid: { color: cssVar('--gridline') } },
+          y: { ticks: { color: C.inkMuted, font: { size: 11 } }, grid: { display: false } }
+        }
+      }
+    });
+  });
 }
 
 function renderLegend() {
@@ -88,14 +147,14 @@ function renderLegend() {
 }
 
 let netUpdate = () => {}, netLabelUpdate = () => {}, netMapUpdate = () => {};
-function rerender() { renderChips(); renderResults(); netUpdate(); netMapUpdate(); }
+function rerender() { renderChips(); renderResults(); renderDomains(); netUpdate(); netMapUpdate(); }
 
 document.getElementById('q').oninput = e => { state.q = e.target.value.trim(); rerender(); };
 document.getElementById('scope').onchange = e => { state.scope = e.target.value; rerender(); };
 document.getElementById('aspect-filter').onchange = e => { state.aspect = e.target.value; rerender(); };
 document.getElementById('country-filter').onchange = e => { state.country = e.target.value; rerender(); };
 document.getElementById('active-chips').onclick = e => {
-  const c = e.target.dataset.clear;
+  const c = (e.target.closest('[data-clear]') || {}).dataset?.clear;
   if (e.target.id === 'clear-all') { state.q = ''; state.tags.clear(); state.aspect = ''; state.country = ''; document.getElementById('q').value = ''; document.getElementById('aspect-filter').value = ''; document.getElementById('country-filter').value = ''; rerender(); }
   else if (c === 'q') { state.q = ''; document.getElementById('q').value = ''; rerender(); }
   else if (c === 'aspect') { state.aspect = ''; document.getElementById('aspect-filter').value = ''; rerender(); }
@@ -104,18 +163,20 @@ document.getElementById('active-chips').onclick = e => {
 };
 
 applyStatic();
+applyLangClass();
 buildSelects();
 renderLegend();
 drawNetwork();
 drawMap();
 rerender();
-wireLangToggle(() => { buildSelects(); renderLegend(); netLabelUpdate(); rerender(); });
+wireNav();
+wireLangToggle(() => { applyLangClass(); buildSelects(); renderLegend(); netLabelUpdate(); rerender(); });
 
 function drawNetwork() {
   const el = document.getElementById('network');
   const W = 680, H = 420;
   const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).style('width', '100%');
-  const linkG = svg.append('g').attr('stroke', '#adb5bd');
+  const linkG = svg.append('g').attr('stroke', C.secondary);
   const nodeG = svg.append('g');
   const nodes = net.nodes.map(n => ({ ...n }));
   const links = net.edges.map(e => ({ ...e }));
@@ -133,7 +194,7 @@ function drawNetwork() {
       .on('drag', (ev, d) => { d.fx = ev.x; d.fy = ev.y; })
       .on('end', (ev, d) => { if (!ev.active) sim.alphaTarget(0); d.fx = null; d.fy = null; }));
   node.append('circle').attr('r', d => 5 + Math.sqrt(d.count) * 2.4)
-    .attr('fill', d => catColor[d.category] || '#6c757d').attr('stroke', '#fff').attr('stroke-width', 1.2);
+    .attr('fill', d => catColor[d.category] || C.secondary).attr('stroke', C.surface).attr('stroke-width', 1.2);
   node.append('text').attr('x', d => 7 + Math.sqrt(d.count) * 2.4).attr('y', 4)
     .attr('font-size', d => d.count >= 4 ? 11 : 9).attr('fill', 'var(--bs-body-color)').style('pointer-events', 'none');
   sim.on('tick', () => {
@@ -144,7 +205,7 @@ function drawNetwork() {
   netLabelUpdate();
   netUpdate = () => {
     const active = state.tags;
-    node.select('circle').attr('stroke', d => active.has(d.id) ? '#000' : '#fff')
+    node.select('circle').attr('stroke', d => active.has(d.id) ? C.primaryDark : C.surface)
       .attr('stroke-width', d => active.has(d.id) ? 2.5 : 1.2)
       .attr('opacity', d => active.size && !active.has(d.id) ? 0.35 : 1);
     node.select('text').style('display', d => (active.has(d.id) || d.count >= 3) ? null : 'none')
@@ -161,8 +222,8 @@ async function drawMap() {
   const byNum = new Map();
   for (const c of geo.by_country) if (c.iso_num) byNum.set(String(+c.iso_num), c);
   const max = d3.max(geo.by_country, c => c.paper_count) || 1;
-  const color = d3.scaleSequential(d3.interpolateBlues).domain([0, max]);
-  const noData = getComputedStyle(document.body).getPropertyValue('--bs-secondary-bg') || '#e9ecef';
+  const color = d3.scaleSequential(d3.interpolateRgbBasis(['#EFEEE4', '#A7AA91', '#596449'])).domain([0, max]);
+  const noData = C.surfaceMuted;
   const world = await d3.json('https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json');
   const countries = topojson.feature(world, world.objects.countries).features;
   const path = d3.geoPath(d3.geoNaturalEarth1().fitSize([W, H], { type: 'FeatureCollection', features: countries }));
@@ -174,6 +235,6 @@ async function drawMap() {
       tip.style('opacity', 1).style('left', (x + 12) + 'px').style('top', (y + 12) + 'px')
         .html(c ? `<strong>${getLang() === 'en' ? c.en : c.zh}</strong><br>${c.paper_count} ${getLang() === 'en' ? 'papers' : '篇'}` : (d.properties.name || '')); })
     .on('mouseleave', () => tip.style('opacity', 0));
-  netMapUpdate = () => paths.attr('stroke', d => { const c = byNum.get(String(+d.id)); return (c && c.iso === state.country) ? '#000' : 'var(--bs-body-bg)'; })
+  netMapUpdate = () => paths.attr('stroke', d => { const c = byNum.get(String(+d.id)); return (c && c.iso === state.country) ? C.primaryDark : C.surface; })
     .attr('stroke-width', d => { const c = byNum.get(String(+d.id)); return (c && c.iso === state.country) ? 2 : 0.4; });
 }
