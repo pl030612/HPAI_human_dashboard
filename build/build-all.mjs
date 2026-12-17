@@ -30,6 +30,7 @@ const sources = JSON.parse(readFileSync(join(lexDir, 'sources.json'), 'utf8'));
 const kpi = JSON.parse(readFileSync(join(lexDir, 'surveillance-kpi.json'), 'utf8'));
 const cases = JSON.parse(readFileSync(join(lexDir, 'cases-by-country.json'), 'utf8'));
 const changelog = JSON.parse(readFileSync(join(lexDir, 'changelog.json'), 'utf8'));
+const alertRules = JSON.parse(readFileSync(join(lexDir, 'alert-rules.json'), 'utf8'));
 
 const resolver = new Map();
 for (const t of lexicon.terms) {
@@ -134,6 +135,23 @@ for (let r = 1; r < qRows.length; r++) {
 const lastUpdated = new Date().toISOString().slice(0, 10);
 const surveillance = { ...kpi, quarterly, _meta: { ...kpi._meta, lastUpdated } };
 
+// 預警狀態：總體等級＝各指標現況等級之最高者，於 build 時計算，
+// 避免 lexicon 裡人工維護一個會與各指標脫鉤的總體欄位。
+const levelCodes = alertRules.levels.map(l => l.code);
+const sourceIds = new Set(sources.sources.map(s => s.id));
+const alertIssues = [];
+for (const ind of alertRules.indicators) {
+  if (!levelCodes.includes(ind.level)) alertIssues.push(`${ind.id} 等級代碼 ${ind.level} 不在 levels 清單`);
+  if (ind.sourceId && !sourceIds.has(ind.sourceId)) alertIssues.push(`${ind.id} sourceId ${ind.sourceId} 不存在於 sources.json`);
+}
+const rank = c => levelCodes.indexOf(c);
+const overall = alertRules.indicators.reduce((hi, i) => rank(i.level) > rank(hi) ? i.level : hi, levelCodes[0]);
+const alerts = {
+  ...alertRules,
+  overall,
+  overall_triggered_by: alertRules.indicators.filter(i => i.level === overall && overall !== levelCodes[0]).map(i => i.id)
+};
+
 // 文獻庫更新日期：只有文獻內容真的變動時才換成 build 當天，
 // 單純重 build（例如季度 KPI 更新）不會讓文獻頁顯示「剛更新」
 const papersStr = JSON.stringify(papers, null, 2);
@@ -157,6 +175,7 @@ copyFileSync(join(lexDir, 'lexicon.json'), join(outDir, 'lexicon.json'));
 copyFileSync(join(lexDir, 'i18n.json'), join(outDir, 'i18n.json'));
 copyFileSync(join(lexDir, 'changelog.json'), join(outDir, 'changelog.json'));
 writeFileSync(join(outDir, 'cases.json'), JSON.stringify(cases, null, 2), 'utf8');
+writeFileSync(join(outDir, 'alerts.json'), JSON.stringify(alerts, null, 2), 'utf8');
 
 console.log('\n=== build-all 完成 ===');
 console.log(`papers.json      : ${papers.length} 筆文獻（文獻庫更新日期 ${litMeta.lastUpdated}${papersChanged ? '，本次有變動' : '，本次無變動'}）`);
@@ -167,6 +186,8 @@ console.log(`cases.json       : ${cases.rows.length} 國病例（總 ${cases._me
 console.log(`sources.json     : ${sources.sources.length} 來源`);
 console.log(`lexicon.json     : ${lexicon.terms.length} 詞條 (複製)`);
 console.log(`changelog.json   : ${changelog.entries.length} 筆異動紀錄 (複製)`);
+console.log(`alerts.json      : ${alertRules.indicators.length} 項預警指標；總體等級 ${overall}（判定日 ${alertRules._meta.assessed_at}）`);
+if (alertIssues.length) for (const m of alertIssues) console.log(`[!] 預警規則: ${m}`);
 console.log(`build-version.js : ${BUILD_VERSION}（已寫入 index.html/literature.html 的 script/css 版本號）`);
 if (unresolved.size) console.log(`[!] 未解析標籤: ${[...unresolved].join(', ')}`);
 else console.log('[OK] 全部標籤解析成功');

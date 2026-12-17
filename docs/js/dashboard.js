@@ -6,8 +6,9 @@ const load = f => fetch('data/' + f + '?v=' + BUILD_VERSION).then(r => r.json())
 const nf = new Intl.NumberFormat('en-US');
 
 await initI18n();
-const [surv, geo, papers, sources, cases, changelog] = await Promise.all([
-  load('surveillance.json'), load('geo.json'), load('papers.json'), load('sources.json'), load('cases.json'), load('changelog.json')
+const [surv, geo, papers, sources, cases, changelog, alerts] = await Promise.all([
+  load('surveillance.json'), load('geo.json'), load('papers.json'), load('sources.json'), load('cases.json'),
+  load('changelog.json'), load('alerts.json')
 ]);
 
 let aspectChart = null;
@@ -34,6 +35,8 @@ function renderText() {
     kpi({ label: t('kpi_tw_poultry'), value: surv.taiwan_poultry.cumulative_outbreaks, sub: t('kpi_tw_poultry_sub', { since: surv.taiwan_poultry.since, asOf: surv.taiwan_poultry.cumulative_as_of }), accent: 'danger' }),
     kpi({ label: t('kpi_tw_poultry_season'), value: surv.taiwan_poultry.season_outbreaks, sub: t('kpi_tw_poultry_season_sub', { label: pick(surv.taiwan_poultry, 'season_label') }), accent: 'danger' })
   ].join('');
+
+  renderAlerts();
 
   const statusStyle = { new: '#dc3545', detected: '#fd7e14', monitoring: '#6c757d', not_crossed: '#198754' };
   document.getElementById('mutation-board').innerHTML = surv.mutation_watch.map(m => {
@@ -84,6 +87,44 @@ function renderText() {
     total: nf.format(cases._meta.total_cases), deaths: cases._meta.total_deaths, n: cases.rows.length,
     top: getLang() === 'en' ? topC.en : topC.zh, max: topC.cases, asOf: cases._meta.as_of
   });
+}
+
+// 預警面板：總體等級由 build 依「各指標最高者」算出，前端只負責呈現，
+// 不在畫面上重算，避免兩邊規則不一致。
+function renderAlerts() {
+  const en = getLang() === 'en';
+  const levelOf = code => alerts.levels.find(l => l.code === code) || alerts.levels[0];
+  const urlOf = id => (sources.sources.find(s => s.id === id) || {}).url;
+  const pill = (code, withLabel = true) => {
+    const l = levelOf(code);
+    const text = withLabel ? `${code} ${en ? l.en : l.zh}` : code;
+    return `<span class="alert-pill" style="color:${l.color}; border-color:${l.color}59; background:${l.color}1a">${text}</span>`;
+  };
+
+  const ov = levelOf(alerts.overall);
+  document.getElementById('alert-overall').innerHTML =
+    `<div class="alert-overall" style="border-color:${ov.color}59; background:${ov.color}12">
+       ${pill(alerts.overall, false)}
+       <span class="lvl" style="color:${ov.color}">${en ? ov.en : ov.zh}</span>
+       <span class="act">${t('alert_assessed', { date: alerts._meta.assessed_at })}　·　${pick(ov, 'action')}</span>
+     </div>`;
+
+  document.querySelector('#alert-table tbody').innerHTML = alerts.indicators.map(ind => {
+    const u = urlOf(ind.sourceId);
+    return `<tr>
+      <td><div class="ind-name">${en ? ind.en : ind.zh}</div><div class="thr">${pick(ind, 'scope')}</div></td>
+      <td class="thr"><div>L2 · ${pick(ind, 'l2')}</div><div>L3 · ${pick(ind, 'l3')}</div></td>
+      <td class="small"><div>${pick(ind, 'current')}</div><div class="thr">${pick(ind, 'basis')}</div></td>
+      <td>${pill(ind.level)}</td>
+      <td>${u ? `<a href="${u}" target="_blank" rel="noopener" class="text-decoration-none small">${t('src_link')}</a>` : ''}</td>
+    </tr>`;
+  }).join('');
+
+  document.getElementById('alert-watch').innerHTML =
+    `<strong>${t('alert_watch_label')}</strong>：${en ? alerts.watch_note.en : alerts.watch_note.zh}`;
+  document.getElementById('alert-backtest').innerHTML =
+    `<strong>${t('alert_backtest_label')}</strong>（${pick(alerts.backtest, 'case')}）：${pick(alerts.backtest, 'result')}`;
+  document.getElementById('alert-note').textContent = t('alert_note');
 }
 
 function renderChart() {
