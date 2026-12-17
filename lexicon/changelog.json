@@ -5,6 +5,12 @@
   },
   "entries": [
     {
+      "hash": "54ff702",
+      "date": "2026-12-17",
+      "summary_zh": "新增「預警門檻與觸發條件」面板：三級預警（平時監測／加強監測／應變準備）各綁定對應動作，七項指標涵蓋本土 H5N1 與全亞型人類病例、境外移入（含邊境攔檢）、禽場疫情強度、本土分離株哺乳類適應標記、國內哺乳類家畜檢出、HA 受體跨越 α2,6。門檻以臺灣本土暴露風險為判定基準，國際訊號列為觀察項、不驅動等級。禽場門檻取近一流行季月均 2.25 場（2025-09～2026-04 共 18 場、8 個月）之 2 倍與 3 倍。現況等級由哨兵輕掃與季報人工判定，非自動計算；總體等級於 build 時由各指標取最高者算出。首次判定（2026-12-02 輕掃，資料截止 2026-11-30）七項全為 L1。",
+      "summary_en": "Added an \"alert thresholds and triggers\" panel: three levels (routine / heightened / response readiness), each tied to a defined action, across seven indicators covering local H5N1 and all-subtype human cases, imported cases including border screening, poultry outbreak intensity, mammalian-adaptation markers in Taiwanese isolates, H5 detection in domestic mammals or livestock, and the HA a2,6 receptor switch. Thresholds are judged against Taiwan's local exposure risk; international signals are watch items and do not drive the level. The poultry thresholds are twice and three times the 2.25 monthly mean of the latest season (18 farms over 8 months, Sep 2025-Apr 2026). Levels are assigned manually in the sentinel scan and quarterly review, not computed automatically; the overall level is derived at build time as the highest among indicators. At first assessment (2026-12-02 scan, data through 2026-11-30) all seven are L1."
+    },
+    {
       "hash": "0480f5e",
       "date": "2026-10-01",
       "summary_zh": "文獻情報頁頂部與頁尾加上「文獻庫更新日期」，只在文獻內容實際變動時更新，不受監測數字重建影響。另外，首頁「下次季度深報」原本寫死為 2026-10，改為依更新日期自動推算下一個 1/4/7/10 月。",
