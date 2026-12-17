@@ -5,6 +5,18 @@
   },
   "entries": [
     {
+      "hash": "49be834",
+      "date": "2026-12-17",
+      "field_zh": "資料來源・登錄筆數",
+      "field_en": "Provenance · registered sources",
+      "before": "5 筆",
+      "before_en": "5 sources",
+      "after": "6 筆",
+      "after_en": "6 sources",
+      "summary_zh": "更正兩處來源可溯源性問題。其一，預警指標「國內哺乳類／家畜 H5 檢出」原掛在「分子演化文獻」來源上，點進去是美國 CDC 頁面；該指標監測的是國內通報，國際文獻只是佐證，已改指向新增的防檢署禽流感資訊專區（最新消息／疫情現況）。其二，「分子演化文獻」該筆登錄標題寫的是期刊與預印本、網址卻填成美國 CDC 疫情頁（既有錯誤，先前無指標掛載故未被發現），改為 PubMed 檢索式並依最新排序，與「季度深報彙整」的抓取方式一致。禽場相關來源同時分工：場數統計沿用按月統計表，事件偵測改用首頁最新消息。",
+      "summary_en": "Fixed two provenance problems. First, the alert indicator for H5 detection in domestic mammals or livestock pointed at the molecular-literature source, which opened a US CDC page; that indicator tracks Taiwanese reporting, with the international literature only as supporting evidence, so it now points to a newly registered APHIA avian influenza bulletin (latest news / current situation). Second, the molecular-literature entry was titled as journals and preprints but carried a US CDC situation-summary URL (a pre-existing error, unnoticed while no indicator referenced it); it now uses a PubMed query sorted by most recent, matching its stated \"compiled in the quarterly report\" method. The two poultry sources were also separated: farm counts still come from the monthly tables, while event detection uses the homepage bulletin."
+    },
+    {
       "hash": "54ff702",
       "date": "2026-12-17",
       "summary_zh": "新增「預警門檻與觸發條件」面板：三級預警（平時監測／加強監測／應變準備）各綁定對應動作，七項指標涵蓋本土 H5N1 與全亞型人類病例、境外移入（含邊境攔檢）、禽場疫情強度、本土分離株哺乳類適應標記、國內哺乳類家畜檢出、HA 受體跨越 α2,6。門檻以臺灣本土暴露風險為判定基準，國際訊號列為觀察項、不驅動等級。禽場門檻取近一流行季月均 2.25 場（2025-09～2026-04 共 18 場、8 個月）之 2 倍與 3 倍。現況等級由哨兵輕掃與季報人工判定，非自動計算；總體等級於 build 時由各指標取最高者算出。首次判定（2026-12-02 輕掃，資料截止 2026-11-30）七項全為 L1。",
