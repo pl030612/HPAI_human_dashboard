@@ -77,17 +77,34 @@
       ]
     },
     {
+      "id": "moa_ai_news",
+      "org": "MOA APHIA",
+      "org_zh": "農業部動植物防疫檢疫署",
+      "title_zh": "禽流感資訊專區（最新消息／疫情現況）",
+      "title_en": "MOA APHIA avian influenza bulletin (latest news / current situation)",
+      "url": "https://ai.gov.tw/",
+      "verifiedAt": "2026-12-02",
+      "cadence": "每月",
+      "cadence_en": "Monthly",
+      "method": "哨兵輕掃首頁最新消息與候鳥遷徙示警",
+      "method_en": "Sentinel scan of the homepage bulletin and migratory-bird alerts",
+      "feeds": [
+        "預警：禽場確診事件",
+        "預警：國內哺乳類／家畜 H5 檢出"
+      ]
+    },
+    {
       "id": "journals_molecular",
       "org": "Journals / preprints",
       "org_zh": "期刊／預印本",
       "title_zh": "分子演化文獻（EID/Eurosurveillance/bioRxiv 等）",
       "title_en": "Molecular evolution literature",
-      "url": "https://www.cdc.gov/bird-flu/situation-summary/index.html",
-      "verifiedAt": "2026-10-01",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/?term=%28H5N1+OR+H5Nx%29+AND+%28%22mammalian+adaptation%22+OR+%22molecular+evolution%22+OR+PB2+OR+%22receptor+binding%22%29&sort=date",
+      "verifiedAt": "2026-12-17",
       "cadence": "每季",
       "cadence_en": "Quarterly",
-      "method": "季度深報彙整",
-      "method_en": "Compiled in quarterly report",
+      "method": "季度深報彙整（PubMed 檢索式，依最新排序）",
+      "method_en": "Compiled in the quarterly report (PubMed query, sorted by most recent)",
       "feeds": [
         "關鍵突變監測",
         "哺乳類適應標記 V(i)"

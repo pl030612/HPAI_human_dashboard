@@ -132,9 +132,9 @@
       "level": "L1",
       "current_zh": "國內尚無哺乳類檢出通報",
       "current_en": "No mammalian detection reported in Taiwan",
-      "basis_zh": "國際對照：2026 Q3 美國圈養水貂首報 H5；EID 研究顯示 2.3.4.4b D1.2 可在實驗豬隻造成亞臨床全身性感染，故豬場列為模型預留節點（目前權重 0）。",
-      "basis_en": "International reference: first H5 report in farmed mink in the US (2026 Q3); an EID study shows 2.3.4.4b genotype D1.2 can cause subclinical systemic infection in experimental swine, so swine premises are reserved as a model node (weight 0 for now).",
-      "sourceId": "journals_molecular"
+      "basis_zh": "國際對照：2026 Q3 美國圈養水貂首報 H5；EID 研究顯示 2.3.4.4b D1.2 可在實驗豬隻造成亞臨床全身性感染，故豬場列為模型預留節點（目前權重 0）。國際項目為佐證，本指標之監測來源為防檢署。",
+      "basis_en": "International reference: first H5 report in farmed mink in the US (2026 Q3); an EID study shows 2.3.4.4b genotype D1.2 can cause subclinical systemic infection in experimental swine, so swine premises are reserved as a model node (weight 0 for now). The international items are supporting evidence; the monitoring source for this indicator is APHIA.",
+      "sourceId": "moa_ai_news"
     },
     {
       "id": "ha_receptor_switch",
