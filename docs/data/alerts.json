@@ -155,8 +155,8 @@
     }
   ],
   "watch_note": {
-    "zh": "國際觀察項（不驅動本表等級）：2026-11 美國乳牛軸單月新增 4 例人類病例，累計 76 例／3 死，含首例與乳牛暴露相關之死亡；4 例定序均為 clade 2.3.4.4b 基因型 B3.13。此事件已列為 2027-01 季度深報修訂病毒嚴重度 V(i) 參數之依據。",
-    "en": "International watch item (does not drive the levels above): the US dairy axis added four human cases in November 2026, reaching 76 cases and 3 deaths, including the first death linked to dairy-cattle exposure; all four sequenced as clade 2.3.4.4b genotype B3.13. This is queued as the basis for revising the virus-severity parameter V(i) in the January 2027 quarterly review."
+    "zh": "2026-11 美國乳牛軸單月新增 4 例人類病例，累計 76 例／3 死，含首例與乳牛暴露相關之死亡；4 例定序均為 clade 2.3.4.4b 基因型 B3.13。此事件已列為 2027-01 季度深報修訂病毒嚴重度 V(i) 參數之依據。",
+    "en": "The US dairy axis added four human cases in November 2026, reaching 76 cases and 3 deaths, including the first death linked to dairy-cattle exposure; all four sequenced as clade 2.3.4.4b genotype B3.13. This is queued as the basis for revising the virus-severity parameter V(i) in the January 2027 quarterly review."
   },
   "backtest": {
     "case_zh": "2026-04 首例本土 H7N7 人類病例",
