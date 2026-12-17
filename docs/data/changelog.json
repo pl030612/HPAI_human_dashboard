@@ -5,6 +5,18 @@
   },
   "entries": [
     {
+      "hash": "dbeffc2",
+      "date": "2026-12-17",
+      "field_zh": "流行株分層・2.3.4.4b 嚴重度",
+      "field_en": "Lineages · 2.3.4.4b severity",
+      "before": "多輕症（乳牛軸）",
+      "before_en": "Mostly mild (dairy axis)",
+      "after": "多為輕症，惟乳牛軸已出現死亡",
+      "after_en": "Mostly mild, but the dairy axis has now caused a death",
+      "summary_zh": "2026 年 11 月美國華盛頓州一名乳牛場工作者（具共病）死於 H5N1，依報導為全球首例與乳牛暴露相關的死亡，原本「多輕症（乳牛軸）」的敘述已不準確。改為保留多數個案仍為輕症的事實，同時明示死亡及其時間、地點與共病條件。KPI 的 _meta 另加註：頭條數字仍為 2026 Q3 季報口徑（asOf 2026-09-30），此欄係依 11 月哨兵快訊單獨修正。模型的病毒嚴重度參數 V(i) 尚未更動，仍列為 2027-01 季度深報的待辦。",
+      "summary_en": "In November 2026 a dairy worker with underlying conditions in Washington State died of H5N1, reported as the first death worldwide linked to dairy-cattle exposure, which makes the previous wording (\"mostly mild, dairy axis\") inaccurate. The field now keeps the fact that most cases remain mild while stating the death with its date, place and comorbidity. A note was added to the KPI _meta: the headline figures still follow the 2026 Q3 quarterly cutoff (asOf 2026-09-30), and this field alone was revised from the November sentinel scan. The model's virus-severity parameter V(i) is unchanged and remains on the list for the January 2027 quarterly review."
+    },
+    {
       "hash": "1bd6d47",
       "date": "2026-12-17",
       "field_zh": "本季概況・顯示季別",
