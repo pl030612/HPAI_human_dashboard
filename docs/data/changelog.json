@@ -5,6 +5,18 @@
   },
   "entries": [
     {
+      "hash": "1bd6d47",
+      "date": "2026-12-17",
+      "field_zh": "本季概況・顯示季別",
+      "field_en": "Season summary · quarter shown",
+      "before": "2026 Q2",
+      "before_en": "2026 Q2",
+      "after": "2026 Q3",
+      "after_en": "2026 Q3",
+      "summary_zh": "儀表板改版（學術編輯風主題、側欄章節導覽、預警滾動監視版面）同時修正一個資料顯示錯誤：「本季概況」原本取 xlsx『季度監測』分頁的第一列，而該分頁是逐季往下追加，因此自 2026 Q3 併入後畫面仍停留在 2026 Q2。build 改為依季別新到舊排序，現顯示最新一季；出刊日原本讀成 Excel 日期序號（46296），改為轉成日期字串。數字本身未修改，Q3 內容與 2026-10-01 出刊的季度深報一致。另新增 lexicon/quarterly-en.json 補上季度監測的英文對照，英文版不再顯示中文原文；缺某季翻譯時 build 會標記並在前端註明回退。",
+      "summary_en": "Alongside the visual redesign (academic editorial theme, sidebar section navigation, scroll-monitor layout for the early-warning section), one data display error was fixed: the season summary took the first row of the xlsx quarterly sheet, which appends each quarter below the previous one, so the page still showed 2026 Q2 after 2026 Q3 had been merged in. The build now sorts quarters newest-first and the latest one is shown; the issue date, previously read as an Excel serial number (46296), is now converted to a date string. No figures were changed, and the Q3 content matches the quarterly deep review issued on 2026-10-01. A new lexicon/quarterly-en.json supplies English for the quarterly sheet, so the English view no longer falls back to Chinese; if a quarter lacks a translation the build flags it and the page says so."
+    },
+    {
       "hash": "49be834",
       "date": "2026-12-17",
       "field_zh": "資料來源・登錄筆數",
