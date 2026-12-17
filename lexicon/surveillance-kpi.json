@@ -1,8 +1,9 @@
 {
   "_meta": {
     "purpose": "監測儀表板頭條數字（策展種子）。每個數字帶 sourceId 對應 sources.json，供前端就地溯源。季度時間序列另由 build 從 xlsx『季度監測』分頁讀入合併。數字皆來自已查證之官方來源，非推估。含中英欄位供 i18n。",
-    "updated": "2026-10-01",
-    "asOf": "2026-09-30"
+    "updated": "2026-12-17",
+    "asOf": "2026-09-30",
+    "note_zh": "全球與台灣的頭條數字仍為 2026 Q3 季報口徑（asOf 2026-09-30）；流行株嚴重度敘述於 2026-12-17 依 11 月哨兵快訊修正，該欄自帶日期說明。"
   },
   "global": {
     "cumulative_human_cases": 1003,
@@ -39,7 +40,7 @@
   },
   "clade_axes": [
     { "id": "clade_2321", "zh": "亞洲地方株 2.3.2.1", "en": "Asian endemic 2.3.2.1", "region_zh": "南亞/東南亞", "region_en": "South/Southeast Asia", "severity_zh": "偏重（含死亡）", "severity_en": "More severe (incl. deaths)" },
-    { "id": "clade_2344b", "zh": "泛動物流行株 2.3.4.4b", "en": "Panzootic 2.3.4.4b", "region_zh": "美洲（乳牛 B3.13/禽 D1.1）", "region_en": "Americas (cattle B3.13 / poultry D1.1)", "severity_zh": "多輕症（乳牛軸）", "severity_en": "Mostly mild (dairy axis)" }
+    { "id": "clade_2344b", "zh": "泛動物流行株 2.3.4.4b", "en": "Panzootic 2.3.4.4b", "region_zh": "美洲（乳牛 B3.13/禽 D1.1）", "region_en": "Americas (cattle B3.13 / poultry D1.1)", "severity_zh": "多為輕症，惟乳牛軸已出現死亡（2026-11 美國華盛頓州，具共病）", "severity_en": "Mostly mild, but the dairy axis has now caused a death (Washington State, US, Nov 2026; underlying conditions)" }
   ],
   "mutation_watch": [
     { "canonical": "pb2_e627k", "zh": "PB2 E627K", "status": "detected", "status_zh": "已檢出", "status_en": "Detected" },
