@@ -5,7 +5,7 @@
   },
   "entries": [
     {
-      "hash": "",
+      "hash": "a5e12b4",
       "date": "2026-12-18",
       "field_zh": "版面・區塊名稱與動物端卡片",
       "field_en": "Layout · section titles and animal-side cards",
@@ -17,7 +17,7 @@
       "summary_en": "Two sections were renamed so the human and animal sides are distinguishable from their headings alone: This quarter becomes Latest human situation, and Poultry outbreaks becomes Latest Taiwan poultry situation (the sidebar uses the shorter Poultry Outbreaks for width, with the full name on the section heading and tooltip). The animal-side key indicators now use the calendar year: the former cumulative card (160 farms since November 2022) was removed and the last two cards are Poultry farms confirmed (20) and Birds culled (607,328), both covering January to December 2026. Both figures are computed at build time from the case-level CSV (poultry.json _meta.latest_year), so they come from the same data and the same aggregation as the chart below and are checked against the official annual totals; the front end no longer sums anything itself. The historical cumulative (160), the current season (5) and the last complete season (18 farms, mean 2.25, the baseline for the animal-side alert thresholds) all remain in surveillance-kpi.json and are still cited by the alert rules, they are simply no longer shown as cards."
     },
     {
-      "hash": "",
+      "hash": "a5e12b4",
       "date": "2026-12-18",
       "field_zh": "新增區塊・禽場疫情互動圖表",
       "field_en": "New section · interactive poultry-outbreak charts",
@@ -29,7 +29,7 @@
       "summary_en": "A new Poultry outbreaks section sits below the season summary, with two stacked bar charts: confirmed farms per month and birds culled per month (in units of 10,000), split into six species groups (layers incl. pullets, native chicken, quail, broiler breeders, waterfowl, other/turkey/guinea fowl/mixed). Shaded bands mark the high-risk season from October to March; legend items isolate a group and hovering a bar shows that month in detail. The data path is new: APHIA case-level HPAI case-handling PDFs to a case-level CSV in 02_CleanData, through build/poultry.mjs to docs/data/poultry.json, with months assigned by sampling date to match the official monthly table. The CSV was extended from 30 October to 12 December 2026 (adding native chickens in Dounan, Yunlin and quail in Zhutang, Changhua), giving 632 cases. The build now checks itself: yearly farm counts and culled totals derived from the case list must match the officially published annual totals exactly, and all ten years from 2017 to 2026 currently agree (for example 20 farms and 607,328 birds in 2026, 23 and 748,946 in 2025). Both scheduled tasks were updated so archiving the case-level PDF and appending to the CSV are now routine monthly work, documented in build/SOP_禽場資料更新.md."
     },
     {
-      "hash": "",
+      "hash": "a5e12b4",
       "date": "2026-12-18",
       "field_zh": "臺灣家禽場疫情・累計場數",
       "field_en": "Taiwan poultry outbreaks · cumulative farms",
@@ -41,7 +41,7 @@
       "summary_en": "A user pointed out that the official source already had December outbreaks while this site still showed a cumulative count through August 2026. Investigation: the individual farm events had in fact been caught by the monthly sentinel scans and written into the bulletins (guinea fowl in Taoyuan in September, goose in Taoyuan and quail in Pingtung in October), but the cumulative KPI had no owner in either schedule - the monthly scan only produces a markdown bulletin and is explicitly barred from changing data, while the quarterly dashboard-sync step named only the global and taiwan blocks, not taiwan_poultry. The figure had therefore been frozen for four months. It has now been re-derived month by month from the official APHIA PDFs (2026 table updated 17 Dec 2026, 2025 table 27 Dec 2025): 20 farms in 2026 (7, 2, 4, 1, 0, 1, 0, 0, 1, 2, 0, 2) and 23 in 2025, giving 26 + 50 + 41 + 23 + 20 = 160 since November 2022. One convention difference also came to light: the official table assigns farms by sampling date, so the Yanpu quail farm (sampled 30 October, confirmed 2 November) counts in October and the official November total is zero, whereas our November bulletin treated it as a November event; this is now recorded in the count_basis field and in the alert indicator rationale. The two December farms - native chickens in Dounan, Yunlin (sampled 6 December, 19,673 culled) and quail in Zhutang, Changhua (sampled 12 December, 104,785 culled) - occurred after the 2 December sentinel scan. The schedule has been changed so the monthly table is a required monthly source and the scan updates this KPI directly."
     },
     {
-      "hash": "",
+      "hash": "a5e12b4",
       "date": "2026-12-18",
       "field_zh": "重點指標・流行季卡片",
       "field_en": "Key indicators · epidemic-season card",
@@ -53,7 +53,7 @@
       "summary_en": "The card showed 18 farms from the last complete epidemic season, which is stale for a page updated monthly: the current season began in September 2026 and readers could not see it. The main figure now shows farms so far this season (five: one in September, two in October, none in November, two in December), with the last complete season retained in the sub-label for comparison. That season - 18 farms over 8 months, a mean of 2.25 - remains the basis for the animal-side alert thresholds (L2 at five farms in a month, L3 at seven); the baseline is unchanged, still held in season_outbreaks and shown in the alert card rationale. This season averages 1.25 per month, below the baseline, and the indicator stays at L1."
     },
     {
-      "hash": "",
+      "hash": "a5e12b4",
       "date": "2026-12-18",
       "field_zh": "預警規則・計算窗與降級條款",
       "field_en": "Alert rules · counting windows and de-escalation",
@@ -65,7 +65,7 @@
       "summary_en": "The rules previously defined only how a level goes up, with nothing on how long an indicator must stay quiet before coming back down, so de-escalation rested on an unwritten monthly judgement. Three additions: (1) a general de-escalation rule - one level at a time, effective only after manual confirmation, judged in the same window as the escalation threshold, and logged here like any escalation; the HA receptor indicator has no de-escalation because crossing it changes the risk baseline. (2) Every indicator now carries a window field stating its counting window explicitly - rolling 90 days, calendar quarter, calendar month, or event-triggered - plus its own deescalate field. (3) The observation period quoted in each current field now matches that indicator own window: the imported-case indicator said \"0 in the past 12 months\" while its threshold window is a calendar quarter, with no threshold defined over 12 months, and now reads \"0 in 2026 Q3 and 0 in Q4 through 30 November 2026\"; local H5N1 gained \"0 in the past 90 days\"; the poultry indicator notes that the current counts are below the five-farm L2 threshold. No indicator level changed; the overall level remains L1."
     },
     {
-      "hash": "",
+      "hash": "a5e12b4",
       "date": "2026-12-18",
       "field_zh": "頁首日期・資料截止與網站更新",
       "field_en": "Header dates · data cutoff vs site build",
