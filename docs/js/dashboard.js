@@ -90,8 +90,10 @@ function renderText() {
   const q = surv.quarterly[0] || {};
   // 英文內容來自 lexicon/quarterly-en.json（人工翻譯）；該季未翻譯時回退中文原文並標註
   const qText = k => (en && q.en && q.en[k]) ? q.en[k] : q[k];
-  // 只看畫面上這五欄；出刊日、主要來源等欄位不在英文對照表內屬正常，不該觸發提示
-  const qFields = ['新增人類個案(國別/年齡/暴露源/亞型/結局)', '全球累計', '關鍵突變', '地理擴散事件', '對本土參數的意涵']
+  // 只看畫面上這四欄；出刊日、主要來源等欄位不在英文對照表內屬正常，不該觸發提示。
+  // 「對本土參數的意涵」是對內的建模備註，不對外顯示；該欄仍保留在 xlsx 與 surveillance.json，
+  // 供季度深報與參數修訂使用，只是不出現在這個區塊。
+  const qFields = ['新增人類個案(國別/年齡/暴露源/亞型/結局)', '全球累計', '關鍵突變', '地理擴散事件']
     .filter(k => q[k]);
   const qUntranslated = en && qFields.some(k => !(q.en && q.en[k]));
   document.getElementById('quarter-brief').innerHTML = qFields.map((k, i) =>

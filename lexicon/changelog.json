@@ -5,6 +5,18 @@
   },
   "entries": [
     {
+      "hash": "",
+      "date": "2026-12-18",
+      "field_zh": "最新人類疫情概況・顯示欄位",
+      "field_en": "Latest human situation · fields shown",
+      "before": "五欄（含「對本土參數的意涵」）",
+      "before_en": "Five fields (including the modelling-implication field)",
+      "after": "四欄",
+      "after_en": "Four fields",
+      "summary_zh": "「對本土參數的意涵」是對內的建模備註——記錄該季監測發現要對應修訂哪一個模式參數（季節風險窗、暴露權重、病毒嚴重度 V(i) 等），對外部讀者而言脈絡不足、也不是疫情資訊本身，故自本區塊移除。該欄位仍完整保留在 xlsx「季度監測」分頁與 docs/data/surveillance.json，季度深報與參數修訂照常使用，只是不在網站顯示。區塊現顯示四欄：新增人類個案、全球累計、關鍵突變、地理擴散事件。",
+      "summary_en": "The modelling-implication field is an internal note recording which model parameter each quarter findings should revise (seasonal risk window, exposure weights, virus severity V(i) and so on). It lacks context for outside readers and is not epidemic information in itself, so it has been removed from this section. The field remains in full in the xlsx quarterly sheet and in docs/data/surveillance.json and is still used by the quarterly review and parameter revisions; it is simply not displayed. The section now shows four fields: new human cases, global cumulative, key mutations, and geographic spread."
+    },
+    {
       "hash": "0043dd7",
       "date": "2026-12-18",
       "field_zh": "逐案來源 CSV・納入版控",
