@@ -2,7 +2,7 @@ import { readFileSync, writeFileSync, mkdirSync, copyFileSync, existsSync } from
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { read, utils } from 'xlsx';
-import { buildPoultry, CSV_PATH } from './poultry.mjs';
+import { buildPoultry, redactedCsv, CSV_PATH, REDACT_COLUMNS } from './poultry.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const root = join(__dirname, '..');
@@ -173,6 +173,13 @@ const alerts = {
 // 禽場疫情時間序列：來源是 02_CleanData 的逐案 CSV（非 xlsx），依採樣日期歸月。
 // 歸月基準與防檢署按月統計表一致，buildPoultry 內已用官方年度合計自動核對。
 const poultryRaw = buildPoultry(CSV_PATH);
+
+// 逐案來源檔納入版控：主檔在 02_CleanData（repo 之外），每次 build 在 repo 內重寫一份
+// 去識別的公開版，所以committed 的那份一定對應產出 poultry.json 的那份，不會各走各的。
+const srcDir = join(root, 'source-data');
+mkdirSync(srcDir, { recursive: true });
+const redacted = redactedCsv(CSV_PATH);
+writeFileSync(join(srcDir, '2017-2026年全台禽場HPAI陽性案例_公開版.csv'), redacted.text, 'utf8');
 const poultry = {
   _meta: {
     purpose: '台灣禽場 HPAI 確診案例之每月時間序列（場數與撲殺隻數），依禽種群組堆疊。',
@@ -230,6 +237,7 @@ if (alertIssues.length) for (const m of alertIssues) console.log(`[!] 預警規�
 console.log(`poultry.json     : ${poultryRaw.meta.total_cases} 筆禽場案例／${poultry._meta.last_month} 止，共 ${poultryRaw.series.length} 個月；撲殺 ${poultryRaw.meta.total_culled.toLocaleString('en-US')} 隻`);
 if (poultryRaw.issues.length) for (const m of poultryRaw.issues) console.log(`[!] 禽場資料: ${m}`);
 else console.log('[OK] 禽場逐案加總與官方年度合計相符');
+console.log(`source-data/     : 逐案公開版 CSV ${redacted.rows} 列／${redacted.kept} 欄（已去除 ${REDACT_COLUMNS.join('、')}；另遮罩自由文字欄內嵌的座標／統編 ${redacted.masked} 處）`);
 console.log(`build-version.js : ${BUILD_VERSION}（已寫入 index.html/literature.html 的 script/css 版本號）`);
 if (unresolved.size) console.log(`[!] 未解析標籤: ${[...unresolved].join(', ')}`);
 else console.log('[OK] 全部標籤解析成功');

@@ -62,6 +62,43 @@ function parseCsv(txt) {
   return rows;
 }
 
+// 公開版 CSV 要拿掉的欄位：防疫統編與座標不在官方公開 PDF 裡，是另一份內部檔補值而來，
+// 等於個別禽場的身分與精確位置（小數 6 位約 0.1 公尺），不進公開 repo。
+// 其餘欄位（日期、縣市、鄉鎮、禽種、亞型、撲殺數…）本來就在官方 PDF 公開。
+export const REDACT_COLUMNS = ['防疫統編', '緯度', '經度', '緯度_原始', '經度_原始'];
+
+const csvCell = v => /[",\r\n]/.test(v) ? '"' + String(v).replace(/"/g, '""') + '"' : v;
+
+// 砍掉結構化欄位還不夠：自由文字欄（資料註記、補值來源…）會把座標與統編寫在句子裡，
+// 例如「座標依畜牧場清單…(〔統編〕，某鄉肉鴨場)更正；原〔緯度〕,〔經度〕為…」。
+// 因此保留欄位的內容還要再過一次遮罩。（本檔註解一律不寫出真實值，否則等於另一個外洩點。）
+const COORD_RE = /\b(?:1[12][0-9]|2[0-9])\.[0-9]{4,}\b/g;   // 緯度 21–26 / 經度 119–123，小數 4 位以上
+const FARMID_RE = /\b[A-Z][0-9]{5}\b/g;                     // 防疫統編／畜牧場編號：大寫字母＋5 位數字
+const maskCell = v => String(v ?? '')
+  .replace(COORD_RE, '〔座標已移除〕')
+  .replace(FARMID_RE, '〔統編已移除〕');
+
+/** 產生去識別後的 CSV 文字（UTF-8 BOM + CRLF，與來源檔同格式）。 */
+export function redactedCsv(csvPath = CSV_PATH) {
+  const rows = parseCsv(readFileSync(csvPath, 'utf8').replace(/^\uFEFF/, ''));
+  const head = rows[0].map(h => h.trim());
+  const keep = head.map((h, i) => REDACT_COLUMNS.includes(h) ? -1 : i).filter(i => i >= 0);
+  let masked = 0;
+  const out = rows
+    .filter(r => r.length >= head.length)
+    .map((r, ri) => keep.map(i => {
+      const raw = r[i] ?? '';
+      if (ri === 0) return csvCell(raw);           // 表頭不遮
+      const m = maskCell(raw);
+      if (m !== raw) masked++;
+      return csvCell(m);
+    }).join(','));
+  return {
+    text: '\uFEFF' + out.join('\r\n') + '\r\n',
+    rows: out.length - 1, dropped: REDACT_COLUMNS, kept: keep.length, masked
+  };
+}
+
 export function buildPoultry(csvPath = CSV_PATH) {
   const rows = parseCsv(readFileSync(csvPath, 'utf8').replace(/^\uFEFF/, ''));
   const head = rows[0].map(h => h.trim());

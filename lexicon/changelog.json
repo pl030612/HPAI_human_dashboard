@@ -5,6 +5,30 @@
   },
   "entries": [
     {
+      "hash": "",
+      "date": "2026-12-18",
+      "field_zh": "逐案來源 CSV・納入版控",
+      "field_en": "Case-level source CSV · now version-controlled",
+      "before": "僅存於本機 02_CleanData，未版控",
+      "before_en": "Local only, in 02_CleanData, untracked",
+      "after": "source-data/ 公開版 632 列／24 欄，每次 build 重寫",
+      "after_en": "source-data/ public copy, 632 rows and 24 columns, rewritten on every build",
+      "summary_zh": "禽場疫情圖表的逐案來源原本只存在本機 02_CleanData，不在 repo 內，外部讀者無法稽核。現由 build 在 repo 的 source-data/ 重寫一份去識別的公開版，因為與 poultry.json 在同一次 build 由同一份主檔產出，committed 的 CSV 一定對應當下的圖表。去識別原因：主檔有 261 列帶防疫統編與小數 6 位座標（約 0.1 公尺），等於個別禽場的身分與精確位置，且不在官方公開 PDF 裡（係由另一份內部檔補值），故公開版移除防疫統編、緯度、經度、緯度_原始、經度_原始五欄，29 欄減為 24 欄。保留欄位（採樣／判定／撲殺／清消日期、縣市、鄉鎮、禽種、亞型、飼養型態、通報類型、撲殺隻數、處置備註等）本來就在官方 PDF 公開。已驗證：拿公開版重跑 poultry.mjs，產出的月份序列、場數、撲殺數與主檔完全相同，去識別不影響重現性。 另發現一件事：光砍欄位不夠——自由文字欄（資料註記、補值來源）會把座標與統編寫在句子裡（例如「座標依畜牧場清單…(〔統編〕，某鄉肉鴨場)更正；原〔緯度〕,〔經度〕為…」），因此保留欄位的內容還會再過一次遮罩：座標（緯度21–26／經度119–123、小數4位以上）換成〔座標已移除〕，統編（大寫字母＋5位數字）換成〔統編已移除〕。build 會印出遮罩處數，目前為 1 格 4 個字串；提交前已掃過，公開版無任何殘留。",
+      "summary_en": "The case-level source behind the poultry chart lived only in a local folder outside the repository, so outside readers could not audit it. The build now writes a de-identified public copy into source-data/ in the repository; because it and poultry.json come from the same master file in the same build, the committed CSV always matches the chart as published. On de-identification: 261 rows in the master file carry a farm registration number and coordinates to six decimal places (about 0.1 m), which identify and locate individual farms and are not in the official public PDFs (they were filled in from a separate internal file). The public copy therefore drops five columns - registration number and the four coordinate columns - leaving 24 of 29. Everything kept (sampling, confirmation, culling and disinfection dates, county, township, species, subtype, housing type, report route, birds culled, handling notes) is already public in the official PDFs. Verified: re-running poultry.mjs on the public copy reproduces the identical month series, farm counts and culled totals, so de-identification costs nothing in reproducibility. One further catch: dropping columns was not enough. Free-text fields (data notes, fill-in source) embed coordinates and registration numbers inside sentences, so the retained content is also masked: coordinate-shaped numbers (latitude 21-26 or longitude 119-123 with four or more decimals) become a coordinate-removed marker, and registration numbers (an uppercase letter followed by five digits) become a registration-removed marker. The build reports how many cells it masked, currently one cell containing four such strings, and the committed copy was scanned to confirm nothing remains."
+    },
+    {
+      "hash": "",
+      "date": "2026-12-18",
+      "field_zh": "資料版本紀錄・顯示筆數",
+      "field_en": "Change history · entries shown",
+      "before": "全部列出（21 筆）",
+      "before_en": "All entries listed (21)",
+      "after": "只列最近 3 筆，其餘走完整 commit 紀錄",
+      "after_en": "Latest 3 only; the rest via the full commit log",
+      "summary_zh": "每筆異動摘要都是長文，21 筆全列出來會把整頁撐開，而完整歷史在 GitHub commit 紀錄本來就查得到。本區塊改為只列最近 3 筆（最新一筆預設展開），說明文字標示「只列最近 N 筆（共 M 筆）」，下方保留「查看完整 commit 紀錄 →」連到 repo 的 commits/main。沒有任何一筆紀錄被刪除或改寫，changelog.json 仍保存全部條目。",
+      "summary_en": "Each entry is a long paragraph, so listing all 21 pushed the page out of shape, while the full history is already browsable in the GitHub commit log. The section now lists only the three most recent (the newest expanded by default), the caption states how many of how many are shown, and the link to the full commit log remains below. No entry was deleted or rewritten; changelog.json still holds them all."
+    },
+    {
       "hash": "a5e12b4",
       "date": "2026-12-18",
       "field_zh": "版面・區塊名稱與動物端卡片",

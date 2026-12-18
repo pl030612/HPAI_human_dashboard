@@ -112,9 +112,13 @@ function renderText() {
       <td class="small text-secondary">${s.verifiedAt || '—'}</td>
       <td><a href="${s.url}" target="_blank" rel="noopener" class="small">${t('src_link')}</a></td></tr>`).join('');
 
-  // 版本紀錄採手風琴：預設只展開最新一筆，其餘收合，避免長文佔滿畫面
+  // 版本紀錄只列最近三筆（手風琴，預設展開最新一筆），其餘請讀者走下方的完整 commit 紀錄；
+  // 每筆摘要都是長文，全列出來會把整頁撐開，而完整歷史在 GitHub 上本來就查得到。
   const repoBase = changelog._meta.repo_url;
-  document.getElementById('changelog-list').innerHTML = changelog.entries.map((e, i) => {
+  const CHANGELOG_SHOWN = 3;
+  document.getElementById('changelog-hint').textContent =
+    t('changelog_hint') + ' ' + t('changelog_shown', { n: Math.min(CHANGELOG_SHOWN, changelog.entries.length), total: changelog.entries.length });
+  document.getElementById('changelog-list').innerHTML = changelog.entries.slice(0, CHANGELOG_SHOWN).map((e, i) => {
     const fieldLine = e.field_zh
       ? `<div class="tl-field">${pick(e, 'field')}：${pick(e, 'before')} → <b>${pick(e, 'after')}</b></div>`
       : '';
