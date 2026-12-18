@@ -25,10 +25,14 @@ const shortName = s => String(s).replace(/[（(][^）)]*[）)]/g, '').replace(/[
 
 await initI18n();
 // 文獻面向分布圖已移至文獻情報頁（關鍵字網絡下方），本頁不再需要 papers/geo
-const [surv, sources, cases, changelog, alerts] = await Promise.all([
+const [surv, sources, cases, changelog, alerts, poultry] = await Promise.all([
   load('surveillance.json'), load('sources.json'), load('cases.json'),
-  load('changelog.json'), load('alerts.json')
+  load('changelog.json'), load('alerts.json'), load('poultry.json')
 ]);
+const ymSlash = ym => String(ym).replace('-', '/');
+// 動物端頭條卡用的當年度合計，由 build 從逐案 CSV 算出並經官方年度合計核對
+const PY = poultry._meta.latest_year;
+
 // 季度深報固定在 1/4/7/10 月初：取更新日期之後的下一個季度月
 const nextQuarterly = asOf => {
   const [y, m] = asOf.split('-').map(Number);
@@ -40,8 +44,14 @@ function renderText() {
   const en = getLang() === 'en';
   // 英文版時隱藏標題下方的英文副標與側欄英文副標，避免同一行出現兩次英文
   document.body.classList.toggle('lang-en', en);
-  document.getElementById('freshness').textContent = t('freshness', { asOf: surv._meta.lastUpdated, next: nextQuarterly(surv._meta.lastUpdated) });
-  document.getElementById('footer-meta').textContent = t('footer_meta', { asOf: surv._meta.lastUpdated });
+  // 兩個日期意義不同，必須分開顯示：
+  //   dataAsOf = _meta.asOf，這批 KPI 數字對應的官方資料截止日（人工，隨季報更新）
+  //   built    = _meta.lastUpdated，build 跑的日期（自動）
+  // 先前兩處都顯示 lastUpdated 並標成「更新日期」，只重跑 build 就會讓畫面日期前進，
+  // 看起來像數字更新了，實則資料未動。
+  const dates = { dataAsOf: surv._meta.asOf, built: surv._meta.lastUpdated };
+  document.getElementById('freshness').textContent = t('freshness', { ...dates, next: nextQuarterly(surv._meta.lastUpdated) });
+  document.getElementById('footer-meta').textContent = t('footer_meta', dates);
   document.getElementById('data-status').innerHTML = `<span class="dot-ok"></span>${t('data_status_ok')}`;
 
   const kpi = ({ label, value, sub, accent }) => `<div class="col-6 col-md-4 col-xl">
@@ -53,10 +63,13 @@ function renderText() {
     kpi({ label: t('kpi_tw_h5n1'), value: surv.taiwan.h5n1_local, sub: t('kpi_tw_h5n1_sub'), accent: 'success' }),
     kpi({ label: t('kpi_tw_local'), value: surv.taiwan.all_subtype_local, sub: t('kpi_tw_local_sub'), accent: 'warning' }),
     kpi({ label: t('kpi_tw_cum'), value: surv.taiwan.cumulative_incl_imported, sub: t('kpi_tw_cum_sub', { imp: surv.taiwan.cumulative_incl_imported - surv.taiwan.all_subtype_local, y: surv.taiwan.since_year }) }),
-    kpi({ label: t('kpi_tw_poultry'), value: surv.taiwan_poultry.cumulative_outbreaks, sub: t('kpi_tw_poultry_sub', { since: surv.taiwan_poultry.since, asOf: surv.taiwan_poultry.cumulative_as_of }), accent: 'danger' }),
-    kpi({ label: t('kpi_tw_poultry_season'), value: surv.taiwan_poultry.season_outbreaks, sub: t('kpi_tw_poultry_season_sub', { label: pick(surv.taiwan_poultry, 'season_label') }), accent: 'danger' })
+    // 動物端兩張卡以「曆年」為範圍，與官方年度合計同口徑；數字由 build 從逐案 CSV 算出
+    // （poultry._meta.latest_year），與下方禽場疫情圖表同一份資料，不另外加總。
+    kpi({ label: t('kpi_tw_poultry_pos'), value: nf.format(PY.cases), sub: t('kpi_poultry_range', { from: ymSlash(PY.from), to: ymSlash(PY.to) }), accent: 'danger' }),
+    kpi({ label: t('kpi_tw_poultry_culled'), value: nf.format(PY.culled), sub: t('kpi_poultry_range', { from: ymSlash(PY.from), to: ymSlash(PY.to) }), accent: 'danger' })
   ].join('');
 
+  renderPoultry();
   renderAlerts();
 
   const statusStyle = { new: C.critical, detected: C.high, monitoring: C.inkMuted, not_crossed: C.low };
@@ -115,7 +128,7 @@ function renderText() {
       <div class="acc-body">
         ${fieldLine}
         <div class="tl-sum">${pick(e, 'summary')}</div>
-        <a href="${repoBase}${e.hash}" target="_blank" rel="noopener" class="tl-hash">#${e.hash} →</a>
+        ${e.hash ? `<a href="${repoBase}${e.hash}" target="_blank" rel="noopener" class="tl-hash">#${e.hash} →</a>` : ''}
       </div>
     </details>`;
   }).join('');
@@ -147,12 +160,127 @@ function renderMapSide() {
 }
 
 // 預警面板：總體等級由 build 依「各指標最高者」算出，前端只負責呈現，
+// 禽場疫情：每月場數與撲殺隻數的堆疊長條。資料已由 build 依採樣日期歸月（與防檢署按月統計表同口徑），
+// 前端只負責畫，不做任何再彙總，避免兩邊數字對不起來。
+const ptHidden = new Set();          // 被圖例關掉的群組；切語言重繪時要保留使用者的選擇
+function renderPoultry() {
+  const en = getLang() === 'en';
+  const S = poultry.series, G = poultry.groups;
+  const shown = () => G.filter(g => !ptHidden.has(g.id));
+  const sumOf = (row, key) => shown().reduce((a, g) => a + row[key][g.id], 0);
+  const WAN = 10000;
+
+  const fmtYm = ymSlash;
+  document.getElementById('poultry-range').textContent = t('poultry_range', {
+    from: fmtYm(poultry._meta.first_month), to: fmtYm(poultry._meta.last_month),
+    n: nf.format(poultry._meta.total_cases),
+    k: nf.format(Math.round(poultry._meta.total_culled / WAN)),   // 中文用「萬隻」
+    kraw: nf.format(poultry._meta.total_culled)                   // 英文沒有「萬」這個單位，直接給原數
+  });
+
+  const lg = document.getElementById('poultry-legend');
+  lg.innerHTML = G.map(g =>
+    `<button type="button" class="pt-key${ptHidden.has(g.id) ? ' off' : ''}" data-g="${g.id}" aria-pressed="${!ptHidden.has(g.id)}">
+       <span class="sw" style="background:${g.color}"></span>${en ? g.en : g.zh}</button>`).join('');
+  lg.onclick = ev => {
+    const b = ev.target.closest('button[data-g]');
+    if (!b) return;
+    const id = b.dataset.g;
+    // 最後一個不準關掉，否則兩張圖都變空白
+    if (!ptHidden.has(id) && shown().length === 1) return;
+    ptHidden.has(id) ? ptHidden.delete(id) : ptHidden.add(id);
+    renderPoultry();
+  };
+
+  document.getElementById('poultry-note').textContent =
+    [pick(poultry._meta, 'basis'), pick(poultry._meta, 'season'), t('poultry_hint')].join(' ');
+
+  const draw = (elId, key, scaleDiv) => {
+    const el = document.getElementById(elId);
+    el.innerHTML = '';
+    const W = 960, H = 250, ml = 46, mr = 8, mt = 10, mb = 24;
+    const iw = W - ml - mr, ih = H - mt - mb;
+    const x = d3.scaleBand().domain(S.map(d => d.ym)).range([ml, W - mr]).paddingInner(0.25);
+    const max = d3.max(S, d => sumOf(d, key)) / scaleDiv || 1;
+    const y = d3.scaleLinear().domain([0, max]).nice().range([H - mb, mt]);
+
+    const svg = d3.select(el).append('svg')
+      .attr('viewBox', `0 0 ${W} ${H}`).attr('class', 'pt-svg')
+      .attr('role', 'img').attr('aria-label', elId === 'poultry-cases' ? t('poultry_chart_cases') : t('poultry_chart_culled'));
+
+    // 高風險季（10 月～隔年 3 月）灰底：逐月畫，跨年自然連成一段
+    svg.append('g').selectAll('rect').data(S.filter(d => {
+      const m = +d.ym.slice(5);
+      return m >= 10 || m <= 3;
+    })).join('rect')
+      .attr('x', d => x(d.ym) - x.step() * x.paddingInner() / 2)
+      .attr('y', mt).attr('width', x.step()).attr('height', ih)
+      .attr('fill', C.surfaceMuted).attr('opacity', 0.75);
+
+    const yAxis = svg.append('g').attr('transform', `translate(${ml},0)`)
+      .call(d3.axisLeft(y).ticks(5).tickSize(-iw).tickFormat(d3.format('~s')));
+    yAxis.select('.domain').remove();
+    yAxis.selectAll('line').attr('stroke', C.gridline);
+    yAxis.selectAll('text').attr('fill', C.inkMuted).attr('font-size', 11);
+
+    // x 軸只在每年 1 月標年份，120 個月全標會糊成一片
+    const ticks = S.filter(d => d.ym.endsWith('-01')).map(d => d.ym);
+    svg.append('g').attr('transform', `translate(0,${H - mb})`)
+      .call(d3.axisBottom(x).tickValues(ticks).tickFormat(v => v.slice(0, 4)).tickSize(4))
+      .call(g => g.select('.domain').attr('stroke', C.gridline))
+      .call(g => g.selectAll('line').attr('stroke', C.gridline))
+      .call(g => g.selectAll('text').attr('fill', C.inkMuted).attr('font-size', 11));
+
+    const tip = d3.select(el).style('position', 'relative').append('div').attr('class', 'pt-tip');
+    const bw = Math.max(2, x.bandwidth());
+    for (const d of S) {
+      let acc = 0;
+      const g = svg.append('g');
+      for (const grp of shown()) {
+        const v = d[key][grp.id] / scaleDiv;
+        if (!v) continue;
+        g.append('rect')
+          .attr('x', x(d.ym)).attr('width', bw)
+          .attr('y', y(acc + v)).attr('height', Math.max(0.8, y(acc) - y(acc + v)))
+          .attr('fill', grp.color);
+        acc += v;
+      }
+      // 透明的整欄熱區：單月只有一場時長條只有 2px 高，直接對長條做 hover 幾乎點不到
+      g.append('rect')
+        .attr('x', x(d.ym) - x.step() * x.paddingInner() / 2).attr('y', mt)
+        .attr('width', x.step()).attr('height', ih).attr('fill', 'transparent')
+        .style('cursor', 'crosshair')
+        .on('mousemove', ev => {
+          const rows = shown().map(grp => [grp, d[key][grp.id]]).filter(([, v]) => v);
+          const unit = scaleDiv === 1 ? t('poultry_unit_farm') : t('poultry_unit_wan');
+          const fmtV = v => scaleDiv === 1 ? nf.format(v) : (v / WAN).toFixed(v / WAN < 10 ? 2 : 1);
+          const total = rows.reduce((a, [, v]) => a + v, 0);
+          tip.style('opacity', 1).html(
+            `<b>${fmtYm(d.ym)}</b>` +
+            (rows.length
+              ? rows.map(([grp, v]) => `<span class="r"><i style="background:${grp.color}"></i>${en ? grp.en : grp.zh}<em>${fmtV(v)}</em></span>`).join('') +
+                `<span class="r tot">${t('poultry_total')}<em>${fmtV(total)} ${unit}</em></span>`
+              : `<span class="r">${t('poultry_none')}</span>`)
+          );
+          const [px, py] = d3.pointer(ev, el);
+          const box = el.getBoundingClientRect();
+          tip.style('left', Math.min(px + 14, box.width - 190) + 'px').style('top', Math.max(4, py - 10) + 'px');
+        })
+        .on('mouseleave', () => tip.style('opacity', 0));
+    }
+  };
+
+  draw('poultry-cases', 'cases', 1);
+  draw('poultry-culled', 'culled', WAN);
+}
+
 // 不在畫面上重算，避免兩邊規則不一致。
 function renderAlerts() {
   const en = getLang() === 'en';
   const levelOf = code => alerts.levels.find(l => l.code === code) || alerts.levels[0];
   const urlOf = id => (sources.sources.find(s => s.id === id) || {}).url;
   const baseline = alerts.levels[0].code;
+  const sep = en ? ': ' : '：';   // 全形冒號只在中文版用，英文版用半形＋空格
   const pill = (code, withLabel = true) => {
     const l = levelOf(code);
     const text = withLabel ? `${code} ${en ? l.en : l.zh}` : code;
@@ -201,7 +329,9 @@ function renderAlerts() {
         <div class="ew-more-body">
           <div class="crit-row"><span class="lvtag">L2</span><span>${pick(ind, 'l2')}</span></div>
           <div class="crit-row"><span class="lvtag">L3</span><span>${pick(ind, 'l3')}</span></div>
-          <p class="crit-rule"><strong>${t('rule_label')}</strong>：${pick(ind, 'rule')}</p>
+          <p class="crit-rule"><strong>${t('window_label')}</strong>${sep}${pick(ind, 'window')}</p>
+          <p class="crit-rule"><strong>${t('deescalate_label')}</strong>${sep}${pick(ind, 'deescalate')}</p>
+          <p class="crit-rule"><strong>${t('rule_label')}</strong>${sep}${pick(ind, 'rule')}</p>
           ${u ? `<a href="${u}" target="_blank" rel="noopener" class="ew-src">${t('src_link')}</a>` : ''}
         </div>
       </details>
@@ -209,6 +339,8 @@ function renderAlerts() {
   }).join('');
 
   document.getElementById('criteria-note').textContent = en ? alerts._meta.criteria_en : alerts._meta.criteria_zh;
+  document.getElementById('windows-note').textContent = en ? alerts._meta.windows_en : alerts._meta.windows_zh;
+  document.getElementById('deescalation-note').textContent = en ? alerts._meta.deescalation_en : alerts._meta.deescalation_zh;
   refreshAlertIndex();   // 索引是重繪出來的，切語言後要重算一次高亮
 
   document.getElementById('alert-watch').innerHTML =

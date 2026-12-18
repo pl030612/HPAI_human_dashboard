@@ -406,6 +406,37 @@ body.lang-en .side-nav .tx .en { display: none; }
   border-radius: 8px; padding: .35rem .6rem; font-size: .78rem;
   box-shadow: var(--shadow-hover); opacity: 0; transition: opacity .1s;
 }
+/* ---------- 禽場疫情 ---------- */
+.pt-head {
+  display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between;
+  gap: .5rem 1rem; margin-bottom: .6rem;
+}
+.pt-range { font-size: .76rem; color: var(--ink-muted); letter-spacing: var(--track); }
+.pt-legend { display: flex; flex-wrap: wrap; gap: .3rem .5rem; }
+.pt-key {
+  display: inline-flex; align-items: center; gap: .32rem;
+  border: 1px solid var(--gridline); background: var(--surface);
+  border-radius: var(--r-pill); padding: .14rem .55rem .14rem .4rem;
+  font-size: .72rem; color: var(--ink); cursor: pointer; transition: opacity .12s, border-color .12s;
+}
+.pt-key:hover { border-color: var(--ink-muted); }
+.pt-key.off { opacity: .4; }
+.pt-key.off .sw { filter: grayscale(1); }
+.pt-key .sw { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
+.pt-chart + .pt-chart { margin-top: .9rem; }
+.pt-ctitle { font-size: .78rem; font-weight: 600; color: var(--ink); margin-bottom: .1rem; }
+.pt-svg { width: 100%; height: auto; display: block; overflow: visible; }
+.pt-tip {
+  position: absolute; pointer-events: none; z-index: 10;
+  background: var(--primary-dark); color: #fff;
+  border-radius: 8px; padding: .4rem .55rem; font-size: .74rem; min-width: 150px;
+  box-shadow: var(--shadow-hover); opacity: 0; transition: opacity .1s;
+}
+.pt-tip .r { display: flex; align-items: center; gap: .35rem; margin-top: .18rem; white-space: nowrap; }
+.pt-tip .r i { width: 8px; height: 8px; border-radius: 2px; flex: none; }
+.pt-tip .r em { margin-left: auto; font-style: normal; font-variant-numeric: tabular-nums; padding-left: .6rem; }
+.pt-tip .tot { border-top: 1px solid rgba(255,255,255,.25); margin-top: .3rem; padding-top: .25rem; font-weight: 600; }
+
 .country { stroke: var(--surface); stroke-width: .4; }
 .country:hover { stroke: var(--primary-dark); stroke-width: 1; }
 .legend-row { display: flex; flex-wrap: wrap; gap: .4rem .9rem; font-size: .72rem; color: var(--ink-muted); }

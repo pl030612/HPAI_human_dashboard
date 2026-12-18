@@ -2,6 +2,7 @@ import { readFileSync, writeFileSync, mkdirSync, copyFileSync, existsSync } from
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { read, utils } from 'xlsx';
+import { buildPoultry, CSV_PATH } from './poultry.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const root = join(__dirname, '..');
@@ -169,6 +170,26 @@ const alerts = {
   overall_triggered_by: alertRules.indicators.filter(i => i.level === overall && overall !== levelCodes[0]).map(i => i.id)
 };
 
+// 禽場疫情時間序列：來源是 02_CleanData 的逐案 CSV（非 xlsx），依採樣日期歸月。
+// 歸月基準與防檢署按月統計表一致，buildPoultry 內已用官方年度合計自動核對。
+const poultryRaw = buildPoultry(CSV_PATH);
+const poultry = {
+  _meta: {
+    purpose: '台灣禽場 HPAI 確診案例之每月時間序列（場數與撲殺隻數），依禽種群組堆疊。',
+    source_zh: '農業部動植物防疫檢疫署「各年度確診高病原性禽流感防疫處置表」逐案資料',
+    source_en: 'Case-level data from APHIA annual HPAI case-handling tables',
+    source_url: 'https://ai.gov.tw/ws.php?id=209',
+    basis_zh: '月份依採樣日期歸類，與防檢署按月統計表同口徑；撲殺隻數為該月確診場之撲殺總數。民眾自家飼養家禽與屠宰場案例不列入。',
+    basis_en: 'Months follow the sampling date, the same convention as the APHIA monthly table; culled birds are the total for farms confirmed that month. Backyard flocks and slaughterhouse cases are excluded.',
+    season_zh: '灰底為每年 10 月至隔年 3 月高風險季。',
+    season_en: 'Shaded bands mark the high-risk season, October to March.',
+    as_of: kpi.taiwan_poultry.cumulative_as_of,
+    ...poultryRaw.meta
+  },
+  groups: poultryRaw.groups,
+  series: poultryRaw.series
+};
+
 // 文獻庫更新日期：只有文獻內容真的變動時才換成 build 當天，
 // 單純重 build（例如季度 KPI 更新）不會讓文獻頁顯示「剛更新」
 const papersStr = JSON.stringify(papers, null, 2);
@@ -193,6 +214,7 @@ copyFileSync(join(lexDir, 'i18n.json'), join(outDir, 'i18n.json'));
 copyFileSync(join(lexDir, 'changelog.json'), join(outDir, 'changelog.json'));
 writeFileSync(join(outDir, 'cases.json'), JSON.stringify(cases, null, 2), 'utf8');
 writeFileSync(join(outDir, 'alerts.json'), JSON.stringify(alerts, null, 2), 'utf8');
+writeFileSync(join(outDir, 'poultry.json'), JSON.stringify(poultry, null, 2), 'utf8');
 
 console.log('\n=== build-all 完成 ===');
 console.log(`papers.json      : ${papers.length} 筆文獻（文獻庫更新日期 ${litMeta.lastUpdated}${papersChanged ? '，本次有變動' : '，本次無變動'}）`);
@@ -205,6 +227,9 @@ console.log(`lexicon.json     : ${lexicon.terms.length} 詞條 (複製)`);
 console.log(`changelog.json   : ${changelog.entries.length} 筆異動紀錄 (複製)`);
 console.log(`alerts.json      : ${alertRules.indicators.length} 項預警指標；總體等級 ${overall}（判定日 ${alertRules._meta.assessed_at}）`);
 if (alertIssues.length) for (const m of alertIssues) console.log(`[!] 預警規則: ${m}`);
+console.log(`poultry.json     : ${poultryRaw.meta.total_cases} 筆禽場案例／${poultry._meta.last_month} 止，共 ${poultryRaw.series.length} 個月；撲殺 ${poultryRaw.meta.total_culled.toLocaleString('en-US')} 隻`);
+if (poultryRaw.issues.length) for (const m of poultryRaw.issues) console.log(`[!] 禽場資料: ${m}`);
+else console.log('[OK] 禽場逐案加總與官方年度合計相符');
 console.log(`build-version.js : ${BUILD_VERSION}（已寫入 index.html/literature.html 的 script/css 版本號）`);
 if (unresolved.size) console.log(`[!] 未解析標籤: ${[...unresolved].join(', ')}`);
 else console.log('[OK] 全部標籤解析成功');

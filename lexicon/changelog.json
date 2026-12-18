@@ -5,6 +5,78 @@
   },
   "entries": [
     {
+      "hash": "",
+      "date": "2026-12-18",
+      "field_zh": "版面・區塊名稱與動物端卡片",
+      "field_en": "Layout · section titles and animal-side cards",
+      "before": "本季概況／禽場疫情；台灣家禽場疫情 160、本流行季 5",
+      "before_en": "This quarter / Poultry outbreaks; cumulative 160 and this season 5",
+      "after": "最新人類疫情概況／最新台灣禽場疫情概況；累計禽場陽性數 20、累計禽場撲殺數 607,328",
+      "after_en": "Latest human situation / Latest Taiwan poultry situation; 20 farms confirmed and 607,328 birds culled",
+      "summary_zh": "兩個區塊改名，使人類端與動物端在標題上就分得開：「本季概況」→「最新人類疫情概況」，「禽場疫情」→「最新台灣禽場疫情概況」（側欄導覽受寬度限制，簡稱「台灣禽場疫情」，完整名稱保留在區塊標題與滑鼠提示）。重點指標的動物端卡片改為當年度曆年口徑：移除原本「台灣家禽場疫情 160 場（2022-11 起累計）」，最後兩張改為「累計禽場陽性數 20」與「累計禽場撲殺數 607,328」，範圍均為 2026/01–2026/12。兩張卡的數字由 build 從逐案 CSV 算出（poultry.json 的 _meta.latest_year），與下方禽場疫情圖表同一份資料、同一個加總，並經官方年度合計核對，前端不再自行計算。歷史累計 160 場、本流行季 5 場、上一完整流行季 18 場（月均 2.25，預警動物端門檻基準）三個數字仍保留在 surveillance-kpi.json 並由預警規則引用，只是不再做成卡片。",
+      "summary_en": "Two sections were renamed so the human and animal sides are distinguishable from their headings alone: This quarter becomes Latest human situation, and Poultry outbreaks becomes Latest Taiwan poultry situation (the sidebar uses the shorter Poultry Outbreaks for width, with the full name on the section heading and tooltip). The animal-side key indicators now use the calendar year: the former cumulative card (160 farms since November 2022) was removed and the last two cards are Poultry farms confirmed (20) and Birds culled (607,328), both covering January to December 2026. Both figures are computed at build time from the case-level CSV (poultry.json _meta.latest_year), so they come from the same data and the same aggregation as the chart below and are checked against the official annual totals; the front end no longer sums anything itself. The historical cumulative (160), the current season (5) and the last complete season (18 farms, mean 2.25, the baseline for the animal-side alert thresholds) all remain in surveillance-kpi.json and are still cited by the alert rules, they are simply no longer shown as cards."
+    },
+    {
+      "hash": "",
+      "date": "2026-12-18",
+      "field_zh": "新增區塊・禽場疫情互動圖表",
+      "field_en": "New section · interactive poultry-outbreak charts",
+      "before": "無（禽場資料僅以 KPI 數字呈現）",
+      "before_en": "None (poultry data shown only as KPI figures)",
+      "after": "2017/01–2026/12 逐月堆疊圖，120 個月、632 場",
+      "after_en": "Monthly stacked charts for Jan 2017-Dec 2026: 120 months, 632 farms",
+      "summary_zh": "「本季概況」下方新增「禽場疫情」區塊，兩張堆疊長條圖：每月確診禽場場數、每月撲殺隻數（萬隻），依禽種分六群（蛋雞含蛋中雞／土雞／鵪鶉／白肉種雞／水禽鴨鵝／其他火雞珍珠雞混養），灰底標示每年 10 月至隔年 3 月高風險季，可點圖例單獨檢視某一群、滑過長條看該月明細。資料線是新的：防檢署逐案「確診高病原性禽流感防疫處置表」PDF → 02_CleanData 逐案 CSV → build/poultry.mjs → docs/data/poultry.json，依採樣日期歸月，與官方按月統計表同口徑。本次並把逐案 CSV 自 2026-10-30 補到 2026-12-12（新增雲林斗南紅羽土雞、彰化竹塘鵪鶉兩案），全檔 632 案。build 新增自動核對：逐案加總的年度場數與撲殺隻數須與官方公布的年度合計完全相符，對不上就印警告——2017 至 2026 共 10 個年度目前全部相符（例：2026 年 20 場／607,328 隻、2025 年 23 場／748,946 隻）。兩支排程的指示也一併更新，逐案 PDF 存檔與 CSV 補登改為每月例行工作，流程寫在 build/SOP_禽場資料更新.md。",
+      "summary_en": "A new Poultry outbreaks section sits below the season summary, with two stacked bar charts: confirmed farms per month and birds culled per month (in units of 10,000), split into six species groups (layers incl. pullets, native chicken, quail, broiler breeders, waterfowl, other/turkey/guinea fowl/mixed). Shaded bands mark the high-risk season from October to March; legend items isolate a group and hovering a bar shows that month in detail. The data path is new: APHIA case-level HPAI case-handling PDFs to a case-level CSV in 02_CleanData, through build/poultry.mjs to docs/data/poultry.json, with months assigned by sampling date to match the official monthly table. The CSV was extended from 30 October to 12 December 2026 (adding native chickens in Dounan, Yunlin and quail in Zhutang, Changhua), giving 632 cases. The build now checks itself: yearly farm counts and culled totals derived from the case list must match the officially published annual totals exactly, and all ten years from 2017 to 2026 currently agree (for example 20 farms and 607,328 birds in 2026, 23 and 748,946 in 2025). Both scheduled tasks were updated so archiving the case-level PDF and appending to the CSV are now routine monthly work, documented in build/SOP_禽場資料更新.md."
+    },
+    {
+      "hash": "",
+      "date": "2026-12-18",
+      "field_zh": "臺灣家禽場疫情・累計場數",
+      "field_en": "Taiwan poultry outbreaks · cumulative farms",
+      "before": "155 場（統計至 2026-08）",
+      "before_en": "155 farms (through Aug 2026)",
+      "after": "160 場（統計至 2026-12-17）",
+      "after_en": "160 farms (through 17 Dec 2026)",
+      "summary_zh": "使用者指出官方已有 12 月疫情，而本站累計仍停在 2026-08。追查結果：個別禽場事件其實都被月度哨兵輕掃抓到並寫進快訊（9 月桃園珍珠雞、10 月桃園肉鵝、屏東鹽埔鵪鶉），但「累計場數」這個 KPI 在兩支排程裡都沒有負責人——輕掃只產快訊 markdown、明定不動資料；季報的儀表板同步步驟只點名 global 與 taiwan 兩個區塊，沒有 taiwan_poultry。數字因此自 2026-08 凍結四個月。本次自防檢署官方 PDF（115年表更新日期 115.12.17、114年表 114.12.27）逐月重新核對：115年全年 20 場（1月7、2月2、3月4、4月1、5月0、6月1、7月0、8月0、9月1、10月2、11月0、12月2），114年 23 場；累計自 2022-11 起為 26＋50＋41＋23＋20＝160 場。同時發現一項口徑差異：官方表以「採樣日期」歸月，屏東鹽埔鵪鶉場採樣 10-30、判定 11-02，官方計入 10 月，本站 11 月快訊則記為 11 月事件，故官方 11 月為 0 場；此差異已寫入 count_basis 欄位並於預警指標的訂定依據中說明。12 月新增兩場為雲林斗南紅羽土雞（採樣 12-06，撲殺 19,673）與彰化竹塘鵪鶉（採樣 12-12，撲殺 104,785），發生於 12-02 哨兵輕掃之後。排程已修改：動物端按月統計表改列每月必掃，並由輕掃直接更新本 KPI。",
+      "summary_en": "A user pointed out that the official source already had December outbreaks while this site still showed a cumulative count through August 2026. Investigation: the individual farm events had in fact been caught by the monthly sentinel scans and written into the bulletins (guinea fowl in Taoyuan in September, goose in Taoyuan and quail in Pingtung in October), but the cumulative KPI had no owner in either schedule - the monthly scan only produces a markdown bulletin and is explicitly barred from changing data, while the quarterly dashboard-sync step named only the global and taiwan blocks, not taiwan_poultry. The figure had therefore been frozen for four months. It has now been re-derived month by month from the official APHIA PDFs (2026 table updated 17 Dec 2026, 2025 table 27 Dec 2025): 20 farms in 2026 (7, 2, 4, 1, 0, 1, 0, 0, 1, 2, 0, 2) and 23 in 2025, giving 26 + 50 + 41 + 23 + 20 = 160 since November 2022. One convention difference also came to light: the official table assigns farms by sampling date, so the Yanpu quail farm (sampled 30 October, confirmed 2 November) counts in October and the official November total is zero, whereas our November bulletin treated it as a November event; this is now recorded in the count_basis field and in the alert indicator rationale. The two December farms - native chickens in Dounan, Yunlin (sampled 6 December, 19,673 culled) and quail in Zhutang, Changhua (sampled 12 December, 104,785 culled) - occurred after the 2 December sentinel scan. The schedule has been changed so the monthly table is a required monthly source and the scan updates this KPI directly."
+    },
+    {
+      "hash": "",
+      "date": "2026-12-18",
+      "field_zh": "重點指標・流行季卡片",
+      "field_en": "Key indicators · epidemic-season card",
+      "before": "近一流行季 18 場（2025-09～2026-04）",
+      "before_en": "Latest season 18 farms (Sep 2025-Apr 2026)",
+      "after": "本流行季迄今 5 場（2026-09～12-17）",
+      "after_en": "This season 5 farms so far (Sep-17 Dec 2026)",
+      "summary_zh": "原卡片顯示的是「上一個完整流行季」的 18 場，對一個每月更新的監測頁而言失去時效性——本流行季自 2026-09 已開始，讀者看不到現況。改為主數字顯示本流行季迄今場數（5 場：9月1、10月2、11月0、12月2），副標保留上一完整流行季 18 場作為對照。上一完整流行季的 18 場／8 個月＝月均 2.25 場仍是預警動物端門檻（L2 單月 5 場、L3 單月 7 場）的計算基準，該基準值未變動，仍存於 season_outbreaks 欄位並顯示在預警卡的訂定依據中。本流行季月均 1.25 場，低於基準，預警指標維持 L1。",
+      "summary_en": "The card showed 18 farms from the last complete epidemic season, which is stale for a page updated monthly: the current season began in September 2026 and readers could not see it. The main figure now shows farms so far this season (five: one in September, two in October, none in November, two in December), with the last complete season retained in the sub-label for comparison. That season - 18 farms over 8 months, a mean of 2.25 - remains the basis for the animal-side alert thresholds (L2 at five farms in a month, L3 at seven); the baseline is unchanged, still held in season_outbreaks and shown in the alert card rationale. This season averages 1.25 per month, below the baseline, and the indicator stays at L1."
+    },
+    {
+      "hash": "",
+      "date": "2026-12-18",
+      "field_zh": "預警規則・計算窗與降級條款",
+      "field_en": "Alert rules · counting windows and de-escalation",
+      "before": "僅定義升級門檻",
+      "before_en": "Escalation thresholds only",
+      "after": "七項指標各帶計算窗與降級條件",
+      "after_en": "Counting window and de-escalation on all seven indicators",
+      "summary_zh": "原規則只寫怎麼升級，沒寫升到 L2／L3 之後要觀察多久、無新事件才降回來，實務上只能靠人工每月重判，判準沒有白紙黑字。本次補三件事：(1) 新增降級總則——逐級下降不跳級、須人工確認後生效、判準與升級門檻同窗、降級同樣記入本紀錄；HA 受體指標不設降級，一旦跨越即改變風險基線。(2) 七項指標各新增 window 欄明示計算窗，分滾動 90 天、曆季、曆月、事件觸發四類，並各自新增 deescalate 欄。(3) 統一現況欄的觀察期間與該指標自身的計算窗：境外移入原寫「近 12 個月 0 例」，但其門檻窗是曆季，12 個月這個窗並無對應門檻定義，改為「2026 Q3 0 例、Q4 迄 2026-11-30 0 例」；本土 H5N1 補上「近 90 天 0 例」；禽場強度補註現況場數未達 L2 門檻之 5 場。各指標現況等級未因此變動，總體仍為 L1。",
+      "summary_en": "The rules previously defined only how a level goes up, with nothing on how long an indicator must stay quiet before coming back down, so de-escalation rested on an unwritten monthly judgement. Three additions: (1) a general de-escalation rule - one level at a time, effective only after manual confirmation, judged in the same window as the escalation threshold, and logged here like any escalation; the HA receptor indicator has no de-escalation because crossing it changes the risk baseline. (2) Every indicator now carries a window field stating its counting window explicitly - rolling 90 days, calendar quarter, calendar month, or event-triggered - plus its own deescalate field. (3) The observation period quoted in each current field now matches that indicator own window: the imported-case indicator said \"0 in the past 12 months\" while its threshold window is a calendar quarter, with no threshold defined over 12 months, and now reads \"0 in 2026 Q3 and 0 in Q4 through 30 November 2026\"; local H5N1 gained \"0 in the past 90 days\"; the poultry indicator notes that the current counts are below the five-farm L2 threshold. No indicator level changed; the overall level remains L1."
+    },
+    {
+      "hash": "",
+      "date": "2026-12-18",
+      "field_zh": "頁首日期・資料截止與網站更新",
+      "field_en": "Header dates · data cutoff vs site build",
+      "before": "更新日期（實為 build 日）",
+      "before_en": "Last updated (in fact the build date)",
+      "after": "資料截止 2026-09-30 ／ 網站更新 build 日",
+      "after_en": "Data through 2026-09-30 / site updated on the build date",
+      "summary_zh": "頁首與頁尾原本都顯示「更新日期」，取的卻是 _meta.lastUpdated，也就是 build-all.mjs 跑的日期；只要重跑一次 build 而未動任何資料，畫面日期也會往前跳，讀者會誤以為數字更新了。現改為兩個日期分開顯示：「資料截止」取 _meta.asOf（目前 2026-09-30，即頭條 KPI 對應的季報口徑），「網站更新」取 build 日。預警區塊的判定日（2026-12-02，資料截止 2026-11-30）另行顯示不受影響。文獻頁的「文獻庫更新日期」本就只在 papers.json 內容真的變動時才換日，屬實質資料日期，維持原樣。",
+      "summary_en": "The header and footer both showed \"last updated\" but read _meta.lastUpdated, the date build-all.mjs ran, so rerunning the build without touching any data moved the date forward and made the figures look fresher than they were. The two dates are now shown separately: \"data through\" reads _meta.asOf (currently 2026-09-30, the quarterly cutoff the headline KPIs follow) and \"site updated\" reads the build date. The early-warning block keeps its own assessed date (2026-12-02, data through 2026-11-30). The literature page date already changed only when papers.json actually changed, so it is a real data date and is left as is."
+    },
+    {
       "hash": "dbeffc2",
       "date": "2026-12-17",
       "field_zh": "流行株分層・2.3.4.4b 嚴重度",

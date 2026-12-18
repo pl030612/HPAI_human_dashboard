@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+TC:wght@400;500&family=Noto+Serif+TC:wght@500;600&display=swap" rel="stylesheet" />
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
-  <link href="css/style.css?v=mxraq3w6" rel="stylesheet" />
+  <link href="css/style.css?v=mxsom187" rel="stylesheet" />
 </head>
 <body>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -22,6 +22,7 @@
       <symbol id="i-calendar" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></g></symbol>
       <symbol id="i-db" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6"/><path d="M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></g></symbol>
       <symbol id="i-history" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3 4.5V10h5.5"/><path d="M12 8v4.3l2.8 1.7"/></g></symbol>
+      <symbol id="i-bird" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15.5 4.5a2.6 2.6 0 1 0-2.4 3.6c-3 .5-5.1 2.6-5.6 5.5-.3 1.8-1.3 3-2.8 3.6 2.9 1.5 6.3 1.4 9-.4 2.3-1.5 3.6-3.9 3.7-6.5l1.9-2.3-2.4-.4z"/><path d="M16.3 4.1 19 3"/></g></symbol>
       <symbol id="i-book" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4.5h6a2.5 2.5 0 0 1 2 2.3V20a2 2 0 0 0-2-1.6H4z"/><path d="M20 4.5h-6a2.5 2.5 0 0 0-2 2.3V20a2 2 0 0 1 2-1.6h6z"/></g></symbol>
     </defs>
   </svg>
@@ -38,7 +39,8 @@
         <a href="literature.html" class="page-link-item" title="文獻情報"><svg class="ic"><use href="#i-book"/></svg><span class="tx"><span data-i18n="nav_literature">文獻情報</span><span class="en">Literature</span></span></a>
         <span class="grp" data-i18n="nav_group_sections">章節</span>
         <a href="#overview" data-sec="overview" title="重點指標"><svg class="ic"><use href="#i-overview"/></svg><span class="tx"><span data-i18n="nav_overview">總覽</span><span class="en">Overview</span></span></a>
-        <a href="#season-summary" data-sec="season-summary" title="本季概況"><svg class="ic"><use href="#i-calendar"/></svg><span class="tx"><span data-i18n="nav_season">本季概況</span><span class="en">Season Summary</span></span></a>
+        <a href="#season-summary" data-sec="season-summary" title="最新人類疫情概況"><svg class="ic"><use href="#i-calendar"/></svg><span class="tx"><span data-i18n="nav_season">最新人類疫情概況</span><span class="en">Human Situation</span></span></a>
+        <a href="#poultry-outbreaks" data-sec="poultry-outbreaks" title="最新台灣禽場疫情概況"><svg class="ic"><use href="#i-bird"/></svg><span class="tx"><span data-i18n="nav_poultry">台灣禽場疫情</span><span class="en">Poultry Outbreaks</span></span></a>
         <a href="#early-warning" data-sec="early-warning" title="預警狀態"><svg class="ic"><use href="#i-alert"/></svg><span class="tx"><span data-i18n="nav_early_warning">預警狀態</span><span class="en">Early Warning</span></span></a>
         <a href="#global-literature" data-sec="global-literature" title="全球病例分布"><svg class="ic"><use href="#i-globe"/></svg><span class="tx"><span data-i18n="nav_global">全球分布</span><span class="en">Global Map</span></span></a>
         <a href="#mutation-monitor" data-sec="mutation-monitor" title="突變監測"><svg class="ic"><use href="#i-dna"/></svg><span class="tx"><span data-i18n="nav_mutation">突變監測</span><span class="en">Mutation Monitor</span></span></a>
@@ -78,12 +80,34 @@
 
         <section class="sec" id="season-summary">
           <div class="sec-head">
-            <h2 data-i18n="quarter_title">本季概況</h2>
-            <span class="en">Season summary</span>
+            <h2 data-i18n="quarter_title">最新人類疫情概況</h2>
+            <span class="en">Latest human situation</span>
           </div>
           <div class="card"><div class="card-body">
             <div id="quarter-brief" class="acc-list"></div>
             <p class="foot-note mt-3 mb-0" id="quarter-note"></p>
+          </div></div>
+        </section>
+
+        <section class="sec" id="poultry-outbreaks">
+          <div class="sec-head">
+            <h2 data-i18n="poultry_title">最新台灣禽場疫情概況</h2>
+            <span class="en">Latest Taiwan poultry situation</span>
+          </div>
+          <div class="card"><div class="card-body">
+            <div class="pt-head">
+              <div class="pt-range" id="poultry-range"></div>
+              <div class="pt-legend" id="poultry-legend" role="group" aria-label="禽種群組"></div>
+            </div>
+            <div class="pt-chart">
+              <div class="pt-ctitle" id="poultry-t1" data-i18n="poultry_chart_cases">每月確診禽場場數</div>
+              <div id="poultry-cases"></div>
+            </div>
+            <div class="pt-chart">
+              <div class="pt-ctitle" id="poultry-t2" data-i18n="poultry_chart_culled">每月撲殺隻數（萬隻）</div>
+              <div id="poultry-culled"></div>
+            </div>
+            <p class="foot-note mt-2 mb-0" id="poultry-note"></p>
           </div></div>
         </section>
 
@@ -106,13 +130,15 @@
 
               <details class="acc mt-3" id="alert-notes">
                 <summary>
-                  <span class="acc-title" data-i18n="alert_notes_title">方法與附註：國際觀察、回溯檢驗、判定原則</span>
+                  <span class="acc-title" data-i18n="alert_notes_title">方法與附註：國際觀察、回溯檢驗、計算窗與降級規則</span>
                   <span class="acc-mark" aria-hidden="true"></span>
                 </summary>
                 <div class="acc-body">
                   <p class="foot-note mb-2" id="alert-watch"></p>
                   <p class="foot-note mb-2" id="alert-backtest"></p>
                   <p class="foot-note mb-2" id="criteria-note"></p>
+                  <p class="foot-note mb-2" id="windows-note"></p>
+                  <p class="foot-note mb-2" id="deescalation-note"></p>
                   <p class="foot-note mb-0" id="alert-note"></p>
                 </div>
               </details>
@@ -199,6 +225,6 @@
 
   <script src="https://cdn.jsdelivr.net/npm/d3@7.8.5/dist/d3.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
-  <script type="module" src="js/dashboard.js?v=mxraq3w6"></script>
+  <script type="module" src="js/dashboard.js?v=mxsom187"></script>
 </body>
 </html>

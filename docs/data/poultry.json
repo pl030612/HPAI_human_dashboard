@@ -1,0 +1,2356 @@
+{
+  "_meta": {
+    "purpose": "台灣禽場 HPAI 確診案例之每月時間序列（場數與撲殺隻數），依禽種群組堆疊。",
+    "source_zh": "農業部動植物防疫檢疫署「各年度確診高病原性禽流感防疫處置表」逐案資料",
+    "source_en": "Case-level data from APHIA annual HPAI case-handling tables",
+    "source_url": "https://ai.gov.tw/ws.php?id=209",
+    "basis_zh": "月份依採樣日期歸類，與防檢署按月統計表同口徑；撲殺隻數為該月確診場之撲殺總數。民眾自家飼養家禽與屠宰場案例不列入。",
+    "basis_en": "Months follow the sampling date, the same convention as the APHIA monthly table; culled birds are the total for farms confirmed that month. Backyard flocks and slaughterhouse cases are excluded.",
+    "season_zh": "灰底為每年 10 月至隔年 3 月高風險季。",
+    "season_en": "Shaded bands mark the high-risk season, October to March.",
+    "as_of": "2026-12-17",
+    "total_cases": 632,
+    "first_month": "2017-01",
+    "last_month": "2026-12",
+    "by_year": {
+      "2017": 182,
+      "2018": 98,
+      "2019": 84,
+      "2020": 58,
+      "2021": 25,
+      "2022": 51,
+      "2023": 50,
+      "2024": 41,
+      "2025": 23,
+      "2026": 20
+    },
+    "total_culled": 7643047,
+    "latest_year": {
+      "year": 2026,
+      "cases": 20,
+      "culled": 607328,
+      "from": "2026-01",
+      "to": "2026-12"
+    }
+  },
+  "groups": [
+    {
+      "id": "layer",
+      "zh": "蛋雞(含蛋中雞)",
+      "en": "Layers (incl. pullets)",
+      "color": "#4A7FB5"
+    },
+    {
+      "id": "native",
+      "zh": "土雞",
+      "en": "Native chicken",
+      "color": "#D96B3A"
+    },
+    {
+      "id": "quail",
+      "zh": "鵪鶉",
+      "en": "Quail",
+      "color": "#3FA98A"
+    },
+    {
+      "id": "broiler",
+      "zh": "白肉種雞",
+      "en": "Broiler breeders",
+      "color": "#E2A93B"
+    },
+    {
+      "id": "waterfowl",
+      "zh": "水禽(鴨鵝)",
+      "en": "Waterfowl (duck/goose)",
+      "color": "#E48CBE"
+    },
+    {
+      "id": "other",
+      "zh": "其他(火雞/珍珠雞/混養)",
+      "en": "Other (turkey/guinea fowl/mixed)",
+      "color": "#2F6B3C"
+    }
+  ],
+  "series": [
+    {
+      "ym": "2017-01",
+      "cases": {
+        "layer": 0,
+        "native": 8,
+        "quail": 0,
+        "broiler": 0,
+        "waterfowl": 1,
+        "other": 1
+      },
+      "culled": {
+        "layer": 0,
+        "native": 91033,
+        "quail": 0,
+        "broiler": 0,
+        "waterfowl": 3815,
+        "other": 1129
+      }
+    },
+    {
+      "ym": "2017-02",
+      "cases": {
+        "layer": 2,
+        "native": 31,
+        "quail": 0,
+        "broiler": 0,
+        "waterfowl": 23,
+        "other": 4
+      },
+      "culled": {
+        "layer": 15667,
+        "native": 376067,
+        "quail": 0,
+        "broiler": 0,
+        "waterfowl": 74120,
+        "other": 5229
+      }
+    },
+    {
+      "ym": "2017-03",
+      "cases": {
+        "layer": 1,
+        "native": 26,
+        "quail": 0,
+        "broiler": 0,
+        "waterfowl": 21,
+        "other": 0
+      },
+      "culled": {
+        "layer": 8342,
+        "native": 454350,
+        "quail": 0,
+        "broiler": 0,
+        "waterfowl": 111518,
+        "other": 0
+      }
+    },
+    {
+      "ym": "2017-04",
+      "cases": {
+        "layer": 1,
+        "native": 7,
+        "quail": 0,
+        "broiler": 0,
+        "waterfowl": 2,
+        "other": 0
+      },
+      "culled": {
+        "layer": 19217,
+        "native": 96442,
+        "quail": 0,
+        "broiler": 0,
+        "waterfowl": 3521,
+        "other": 0
+      }
+    },
+    {
+      "ym": "2017-05",
+      "cases": {
+        "layer": 0,
+        "native": 7,
+        "quail": 0,
+        "broiler": 0,
+        "waterfowl": 3,
+        "other": 0
+      },
+      "culled": {
+        "layer": 0,
+        "native": 64109,
+        "quail": 0,
+        "broiler": 0,
+        "waterfowl": 19364,
+        "other": 0
+      }
+    },
+    {
+      "ym": "2017-06",
+      "cases": {
+        "layer": 0,
+        "native": 7,
+        "quail": 0,
+        "broiler": 0,
+        "waterfowl": 6,
+        "other": 4
+      },
+      "culled": {
+        "layer": 0,
+        "native": 92403,
+        "quail": 0,
+        "broiler": 0,
+        "waterfowl": 42734,
+        "other": 5316
+      }
+    },
+    {
+      "ym": "2017-07",
+      "cases": {
+        "layer": 0,
+        "native": 8,
+        "quail": 0,
+        "broiler": 0,
+        "waterfowl": 2,
+        "other": 0
+      },
+      "culled": {
+        "layer": 0,
+        "native": 123921,
+        "quail": 0,
+        "broiler": 0,
+        "waterfowl": 1498,
+        "other": 0
+      }
+    },
+    {
+      "ym": "2017-08",
+      "cases": {
+        "layer": 0,
+        "native": 2,
+        "quail": 0,
+        "broiler": 0,
+        "waterfowl": 0,
+        "other": 0
+      },
+      "culled": {
+        "layer": 0,
+        "native": 37945,
+        "quail": 0,
+        "broiler": 0,
+        "waterfowl": 0,
+        "other": 0
+      }
+    },
+    {
+      "ym": "2017-09",
+      "cases": {
+        "layer": 0,
+        "native": 0,
+        "quail": 0,
+        "broiler": 0,
+        "waterfowl": 2,
+        "other": 0
+      },
+      "culled": {
+        "layer": 0,
+        "native": 0,
+        "quail": 0,
+        "broiler": 0,
+        "waterfowl": 7333,
+        "other": 0
+      }
+    },
+    {
+      "ym": "2017-10",
+      "cases": {
+        "layer": 0,
+        "native": 0,
+        "quail": 0,
+        "broiler": 0,
+        "waterfowl": 1,
+        "other": 0
+      },
+      "culled": {
+        "layer": 0,
+        "native": 0,
+        "quail": 0,
+        "broiler": 0,
+        "waterfowl": 441,
+        "other": 0
+      }
+    },
+    {
+      "ym": "2017-11",
+      "cases": {
+        "layer": 0,
+        "native": 2,
+        "quail": 0,
+        "broiler": 0,
+        "waterfowl": 2,
+        "other": 0
+      },
+      "culled": {
+        "layer": 0,
+        "native": 12477,
+        "quail": 0,
+        "broiler": 0,
+        "waterfowl": 5316,
+        "other": 0
+      }
+    },
+    {
+      "ym": "2017-12",
+      "cases": {
+        "layer": 0,
+        "native": 3,
+        "quail": 0,
+        "broiler": 0,
+        "waterfowl": 5,
+        "other": 0
+      },
+      "culled": {
+        "layer": 0,
+        "native": 28831,
+        "quail": 0,
+        "broiler": 0,
+        "waterfowl": 10392,
+        "other": 0
+      }
+    },
+    {
+      "ym": "2018-01",
+      "cases": {
+        "layer": 3,
+        "native": 10,
+        "quail": 0,
+        "broiler": 0,
+        "waterfowl": 19,
+        "other": 1
+      },
+      "culled": {
+        "layer": 35443,
+        "native": 120398,
+        "quail": 0,
+        "broiler": 0,
+        "waterfowl": 76131,
+        "other": 4914
+      }
+    },
+    {
+      "ym": "2018-02",
+      "cases": {
+        "layer": 0,
+        "native": 5,
+        "quail": 0,
+        "broiler": 0,
+        "waterfowl": 7,
+        "other": 1
+      },
+      "culled": {
+        "layer": 0,
+        "native": 71204,
+        "quail": 0,
+        "broiler": 0,
+        "waterfowl": 22679,
+        "other": 1552
+      }
+    },
+    {
+      "ym": "2018-03",
+      "cases": {
+        "layer": 1,
+        "native": 2,
+        "quail": 0,
+        "broiler": 0,
+        "waterfowl": 9,
+        "other": 0
+      },
+      "culled": {
+        "layer": 15592,
+        "native": 15550,
+        "quail": 0,
+        "broiler": 0,
+        "waterfowl": 53598,
+        "other": 0
+      }
+    },
+    {
+      "ym": "2018-04",
+      "cases": {
+        "layer": 0,
+        "native": 3,
+        "quail": 0,
+        "broiler": 1,
+        "waterfowl": 4,
+        "other": 1
+      },
+      "culled": {
+        "layer": 0,
+        "native": 37627,
+        "quail": 0,
+        "broiler": 29081,
+        "waterfowl": 10947,
+        "other": 14642
+      }
+    },
+    {
+      "ym": "2018-05",
+      "cases": {
+        "layer": 0,
+        "native": 2,
+        "quail": 0,
+        "broiler": 0,
+        "waterfowl": 5,
+        "other": 0
+      },
+      "culled": {
+        "layer": 0,
+        "native": 29474,
+        "quail": 0,
+        "broiler": 0,
+        "waterfowl": 12217,
+        "other": 0
+      }
+    },
+    {
+      "ym": "2018-06",
+      "cases": {
+        "layer": 0,
+        "native": 0,
+        "quail": 0,
+        "broiler": 0,
+        "waterfowl": 4,
+        "other": 0
+      },
+      "culled": {
+        "layer": 0,
+        "native": 0,
+        "quail": 0,
+        "broiler": 0,
+        "waterfowl": 18553,
+        "other": 0
+      }
+    },
+    {
+      "ym": "2018-07",
+      "cases": {
+        "layer": 0,
+        "native": 1,
+        "quail": 0,
+        "broiler": 0,
+        "waterfowl": 1,
+        "other": 1
+      },
+      "culled": {
+        "layer": 0,
+        "native": 32644,
+        "quail": 0,
+        "broiler": 0,
+        "waterfowl": 3411,
+        "other": 610
+      }
+    },
+    {
+      "ym": "2018-08",
+      "cases": {
+        "layer": 1,
+        "native": 1,
+        "quail": 0,
+        "broiler": 0,
+        "waterfowl": 1,
+        "other": 0
+      },
+      "culled": {
+        "layer": 19381,
+        "native": 22336,
+        "quail": 0,
+        "broiler": 0,
+        "waterfowl": 2066,
+        "other": 0
+      }
+    },
+    {
+      "ym": "2018-09",
+      "cases": {
+        "layer": 0,
+        "native": 0,
+        "quail": 0,
+        "broiler": 0,
+        "waterfowl": 2,
+        "other": 1
+      },
+      "culled": {
+        "layer": 0,
+        "native": 0,
+        "quail": 0,
+        "broiler": 0,
+        "waterfowl": 6120,
+        "other": 2202
+      }
+    },
+    {
+      "ym": "2018-10",
+      "cases": {
+        "layer": 0,
+        "native": 1,
+        "quail": 0,
+        "broiler": 0,
+        "waterfowl": 0,
+        "other": 1
+      },
+      "culled": {
+        "layer": 0,
+        "native": 8948,
+        "quail": 0,
+        "broiler": 0,
+        "waterfowl": 0,
+        "other": 3585
+      }
+    },
+    {
+      "ym": "2018-11",
+      "cases": {
+        "layer": 0,
+        "native": 0,
+        "quail": 0,
+        "broiler": 0,
+        "waterfowl": 4,
+        "other": 1
+      },
+      "culled": {
+        "layer": 0,
+        "native": 0,
+        "quail": 0,
+        "broiler": 0,
+        "waterfowl": 8627,
+        "other": 14
+      }
+    },
+    {
+      "ym": "2018-12",
+      "cases": {
+        "layer": 0,
+        "native": 1,
+        "quail": 0,
+        "broiler": 0,
+        "waterfowl": 2,
+        "other": 1
+      },
+      "culled": {
+        "layer": 0,
+        "native": 6958,
+        "quail": 0,
+        "broiler": 0,
+        "waterfowl": 3308,
+        "other": 989
+      }
+    },
+    {
+      "ym": "2019-01",
+      "cases": {
+        "layer": 0,
+        "native": 1,
+        "quail": 0,
+        "broiler": 0,
+        "waterfowl": 2,
+        "other": 1
+      },
+      "culled": {
+        "layer": 0,
+        "native": 11104,
+        "quail": 0,
+        "broiler": 0,
+        "waterfowl": 11271,
+        "other": 864
+      }
+    },
+    {
+      "ym": "2019-02",
+      "cases": {
+        "layer": 0,
+        "native": 4,
+        "quail": 0,
+        "broiler": 0,
+        "waterfowl": 0,
+        "other": 0
+      },
+      "culled": {
+        "layer": 0,
+        "native": 99543,
+        "quail": 0,
+        "broiler": 0,
+        "waterfowl": 0,
+        "other": 0
+      }
+    },
+    {
+      "ym": "2019-03",
+      "cases": {
+        "layer": 0,
+        "native": 4,
+        "quail": 0,
+        "broiler": 0,
+        "waterfowl": 2,
+        "other": 0
+      },
+      "culled": {
+        "layer": 0,
+        "native": 80854,
+        "quail": 0,
+        "broiler": 0,
+        "waterfowl": 10998,
+        "other": 0
+      }
+    },
+    {
+      "ym": "2019-04",
+      "cases": {
+        "layer": 0,
+        "native": 3,
+        "quail": 0,
+        "broiler": 0,
+        "waterfowl": 1,
+        "other": 0
+      },
+      "culled": {
+        "layer": 0,
+        "native": 60220,
+        "quail": 0,
+        "broiler": 0,
+        "waterfowl": 1139,
+        "other": 0
+      }
+    },
+    {
+      "ym": "2019-05",
+      "cases": {
+        "layer": 0,
+        "native": 4,
+        "quail": 0,
+        "broiler": 0,
+        "waterfowl": 2,
+        "other": 0
+      },
+      "culled": {
+        "layer": 0,
+        "native": 46983,
+        "quail": 0,
+        "broiler": 0,
+        "waterfowl": 5806,
+        "other": 0
+      }
+    },
+    {
+      "ym": "2019-06",
+      "cases": {
+        "layer": 0,
+        "native": 6,
+        "quail": 0,
+        "broiler": 0,
+        "waterfowl": 3,
+        "other": 0
+      },
+      "culled": {
+        "layer": 0,
+        "native": 109013,
+        "quail": 0,
+        "broiler": 0,
+        "waterfowl": 7296,
+        "other": 0
+      }
+    },
+    {
+      "ym": "2019-07",
+      "cases": {
+        "layer": 1,
+        "native": 6,
+        "quail": 0,
+        "broiler": 0,
+        "waterfowl": 1,
+        "other": 1
+      },
+      "culled": {
+        "layer": 7756,
+        "native": 81830,
+        "quail": 0,
+        "broiler": 0,
+        "waterfowl": 1531,
+        "other": 1121
+      }
+    },
+    {
+      "ym": "2019-08",
+      "cases": {
+        "layer": 0,
+        "native": 4,
+        "quail": 1,
+        "broiler": 0,
+        "waterfowl": 2,
+        "other": 0
+      },
+      "culled": {
+        "layer": 0,
+        "native": 62703,
+        "quail": 46184,
+        "broiler": 0,
+        "waterfowl": 710,
+        "other": 0
+      }
+    },
+    {
+      "ym": "2019-09",
+      "cases": {
+        "layer": 0,
+        "native": 4,
+        "quail": 0,
+        "broiler": 0,
+        "waterfowl": 6,
+        "other": 1
+      },
+      "culled": {
+        "layer": 0,
+        "native": 84493,
+        "quail": 0,
+        "broiler": 0,
+        "waterfowl": 49429,
+        "other": 12
+      }
+    },
+    {
+      "ym": "2019-10",
+      "cases": {
+        "layer": 0,
+        "native": 2,
+        "quail": 0,
+        "broiler": 0,
+        "waterfowl": 1,
+        "other": 0
+      },
+      "culled": {
+        "layer": 0,
+        "native": 2438,
+        "quail": 0,
+        "broiler": 0,
+        "waterfowl": 1201,
+        "other": 0
+      }
+    },
+    {
+      "ym": "2019-11",
+      "cases": {
+        "layer": 0,
+        "native": 3,
+        "quail": 0,
+        "broiler": 0,
+        "waterfowl": 4,
+        "other": 1
+      },
+      "culled": {
+        "layer": 0,
+        "native": 51345,
+        "quail": 0,
+        "broiler": 0,
+        "waterfowl": 10341,
+        "other": 1482
+      }
+    },
+    {
+      "ym": "2019-12",
+      "cases": {
+        "layer": 0,
+        "native": 8,
+        "quail": 0,
+        "broiler": 0,
+        "waterfowl": 3,
+        "other": 2
+      },
+      "culled": {
+        "layer": 0,
+        "native": 128135,
+        "quail": 0,
+        "broiler": 0,
+        "waterfowl": 7847,
+        "other": 3009
+      }
+    },
+    {
+      "ym": "2020-01",
+      "cases": {
+        "layer": 0,
+        "native": 11,
+        "quail": 0,
+        "broiler": 0,
+        "waterfowl": 1,
+        "other": 1
+      },
+      "culled": {
+        "layer": 0,
+        "native": 153519,
+        "quail": 0,
+        "broiler": 0,
+        "waterfowl": 1080,
+        "other": 404
+      }
+    },
+    {
+      "ym": "2020-02",
+      "cases": {
+        "layer": 0,
+        "native": 8,
+        "quail": 0,
+        "broiler": 0,
+        "waterfowl": 2,
+        "other": 0
+      },
+      "culled": {
+        "layer": 0,
+        "native": 136857,
+        "quail": 0,
+        "broiler": 0,
+        "waterfowl": 2133,
+        "other": 0
+      }
+    },
+    {
+      "ym": "2020-03",
+      "cases": {
+        "layer": 2,
+        "native": 1,
+        "quail": 0,
+        "broiler": 0,
+        "waterfowl": 2,
+        "other": 3
+      },
+      "culled": {
+        "layer": 35851,
+        "native": 7129,
+        "quail": 0,
+        "broiler": 0,
+        "waterfowl": 4168,
+        "other": 3894
+      }
+    },
+    {
+      "ym": "2020-04",
+      "cases": {
+        "layer": 1,
+        "native": 2,
+        "quail": 0,
+        "broiler": 0,
+        "waterfowl": 0,
+        "other": 3
+      },
+      "culled": {
+        "layer": 8624,
+        "native": 28780,
+        "quail": 0,
+        "broiler": 0,
+        "waterfowl": 0,
+        "other": 3032
+      }
+    },
+    {
+      "ym": "2020-05",
+      "cases": {
+        "layer": 0,
+        "native": 1,
+        "quail": 0,
+        "broiler": 0,
+        "waterfowl": 0,
+        "other": 0
+      },
+      "culled": {
+        "layer": 0,
+        "native": 24048,
+        "quail": 0,
+        "broiler": 0,
+        "waterfowl": 0,
+        "other": 0
+      }
+    },
+    {
+      "ym": "2020-06",
+      "cases": {
+        "layer": 0,
+        "native": 1,
+        "quail": 0,
+        "broiler": 0,
+        "waterfowl": 0,
+        "other": 0
+      },
+      "culled": {
+        "layer": 0,
+        "native": 9556,
+        "quail": 0,
+        "broiler": 0,
+        "waterfowl": 0,
+        "other": 0
+      }
+    },
+    {
+      "ym": "2020-07",
+      "cases": {
+        "layer": 0,
+        "native": 2,
+        "quail": 0,
+        "broiler": 1,
+        "waterfowl": 1,
+        "other": 0
+      },
+      "culled": {
+        "layer": 0,
+        "native": 63821,
+        "quail": 0,
+        "broiler": 18277,
+        "waterfowl": 2070,
+        "other": 0
+      }
+    },
+    {
+      "ym": "2020-08",
+      "cases": {
+        "layer": 0,
+        "native": 5,
+        "quail": 0,
+        "broiler": 0,
+        "waterfowl": 1,
+        "other": 0
+      },
+      "culled": {
+        "layer": 0,
+        "native": 61432,
+        "quail": 0,
+        "broiler": 0,
+        "waterfowl": 4666,
+        "other": 0
+      }
+    },
+    {
+      "ym": "2020-09",
+      "cases": {
+        "layer": 0,
+        "native": 2,
+        "quail": 0,
+        "broiler": 0,
+        "waterfowl": 0,
+        "other": 0
+      },
+      "culled": {
+        "layer": 0,
+        "native": 21749,
+        "quail": 0,
+        "broiler": 0,
+        "waterfowl": 0,
+        "other": 0
+      }
+    },
+    {
+      "ym": "2020-10",
+      "cases": {
+        "layer": 0,
+        "native": 0,
+        "quail": 0,
+        "broiler": 0,
+        "waterfowl": 0,
+        "other": 0
+      },
+      "culled": {
+        "layer": 0,
+        "native": 0,
+        "quail": 0,
+        "broiler": 0,
+        "waterfowl": 0,
+        "other": 0
+      }
+    },
+    {
+      "ym": "2020-11",
+      "cases": {
+        "layer": 0,
+        "native": 0,
+        "quail": 0,
+        "broiler": 0,
+        "waterfowl": 2,
+        "other": 0
+      },
+      "culled": {
+        "layer": 0,
+        "native": 0,
+        "quail": 0,
+        "broiler": 0,
+        "waterfowl": 1417,
+        "other": 0
+      }
+    },
+    {
+      "ym": "2020-12",
+      "cases": {
+        "layer": 1,
+        "native": 0,
+        "quail": 0,
+        "broiler": 0,
+        "waterfowl": 4,
+        "other": 0
+      },
+      "culled": {
+        "layer": 28739,
+        "native": 0,
+        "quail": 0,
+        "broiler": 0,
+        "waterfowl": 11293,
+        "other": 0
+      }
+    },
+    {
+      "ym": "2021-01",
+      "cases": {
+        "layer": 0,
+        "native": 1,
+        "quail": 0,
+        "broiler": 0,
+        "waterfowl": 1,
+        "other": 0
+      },
+      "culled": {
+        "layer": 0,
+        "native": 7543,
+        "quail": 0,
+        "broiler": 0,
+        "waterfowl": 0,
+        "other": 0
+      }
+    },
+    {
+      "ym": "2021-02",
+      "cases": {
+        "layer": 0,
+        "native": 1,
+        "quail": 0,
+        "broiler": 0,
+        "waterfowl": 1,
+        "other": 0
+      },
+      "culled": {
+        "layer": 0,
+        "native": 5734,
+        "quail": 0,
+        "broiler": 0,
+        "waterfowl": 1952,
+        "other": 0
+      }
+    },
+    {
+      "ym": "2021-03",
+      "cases": {
+        "layer": 0,
+        "native": 0,
+        "quail": 0,
+        "broiler": 0,
+        "waterfowl": 3,
+        "other": 0
+      },
+      "culled": {
+        "layer": 0,
+        "native": 0,
+        "quail": 0,
+        "broiler": 0,
+        "waterfowl": 5043,
+        "other": 0
+      }
+    },
+    {
+      "ym": "2021-04",
+      "cases": {
+        "layer": 0,
+        "native": 0,
+        "quail": 0,
+        "broiler": 0,
+        "waterfowl": 1,
+        "other": 0
+      },
+      "culled": {
+        "layer": 0,
+        "native": 0,
+        "quail": 0,
+        "broiler": 0,
+        "waterfowl": 2153,
+        "other": 0
+      }
+    },
+    {
+      "ym": "2021-05",
+      "cases": {
+        "layer": 0,
+        "native": 1,
+        "quail": 0,
+        "broiler": 0,
+        "waterfowl": 1,
+        "other": 0
+      },
+      "culled": {
+        "layer": 0,
+        "native": 6437,
+        "quail": 0,
+        "broiler": 0,
+        "waterfowl": 3388,
+        "other": 0
+      }
+    },
+    {
+      "ym": "2021-06",
+      "cases": {
+        "layer": 0,
+        "native": 0,
+        "quail": 0,
+        "broiler": 1,
+        "waterfowl": 0,
+        "other": 0
+      },
+      "culled": {
+        "layer": 0,
+        "native": 0,
+        "quail": 0,
+        "broiler": 10250,
+        "waterfowl": 0,
+        "other": 0
+      }
+    },
+    {
+      "ym": "2021-07",
+      "cases": {
+        "layer": 0,
+        "native": 0,
+        "quail": 0,
+        "broiler": 1,
+        "waterfowl": 0,
+        "other": 0
+      },
+      "culled": {
+        "layer": 0,
+        "native": 0,
+        "quail": 0,
+        "broiler": 14631,
+        "waterfowl": 0,
+        "other": 0
+      }
+    },
+    {
+      "ym": "2021-08",
+      "cases": {
+        "layer": 0,
+        "native": 0,
+        "quail": 0,
+        "broiler": 0,
+        "waterfowl": 1,
+        "other": 0
+      },
+      "culled": {
+        "layer": 0,
+        "native": 0,
+        "quail": 0,
+        "broiler": 0,
+        "waterfowl": 2402,
+        "other": 0
+      }
+    },
+    {
+      "ym": "2021-09",
+      "cases": {
+        "layer": 0,
+        "native": 0,
+        "quail": 0,
+        "broiler": 1,
+        "waterfowl": 0,
+        "other": 0
+      },
+      "culled": {
+        "layer": 0,
+        "native": 0,
+        "quail": 0,
+        "broiler": 17937,
+        "waterfowl": 0,
+        "other": 0
+      }
+    },
+    {
+      "ym": "2021-10",
+      "cases": {
+        "layer": 0,
+        "native": 0,
+        "quail": 0,
+        "broiler": 0,
+        "waterfowl": 0,
+        "other": 0
+      },
+      "culled": {
+        "layer": 0,
+        "native": 0,
+        "quail": 0,
+        "broiler": 0,
+        "waterfowl": 0,
+        "other": 0
+      }
+    },
+    {
+      "ym": "2021-11",
+      "cases": {
+        "layer": 0,
+        "native": 0,
+        "quail": 0,
+        "broiler": 0,
+        "waterfowl": 1,
+        "other": 1
+      },
+      "culled": {
+        "layer": 0,
+        "native": 0,
+        "quail": 0,
+        "broiler": 0,
+        "waterfowl": 1707,
+        "other": 19251
+      }
+    },
+    {
+      "ym": "2021-12",
+      "cases": {
+        "layer": 2,
+        "native": 2,
+        "quail": 0,
+        "broiler": 1,
+        "waterfowl": 3,
+        "other": 1
+      },
+      "culled": {
+        "layer": 42458,
+        "native": 56838,
+        "quail": 0,
+        "broiler": 33983,
+        "waterfowl": 6917,
+        "other": 555
+      }
+    },
+    {
+      "ym": "2022-01",
+      "cases": {
+        "layer": 3,
+        "native": 2,
+        "quail": 0,
+        "broiler": 1,
+        "waterfowl": 1,
+        "other": 0
+      },
+      "culled": {
+        "layer": 82040,
+        "native": 29049,
+        "quail": 0,
+        "broiler": 15768,
+        "waterfowl": 88,
+        "other": 0
+      }
+    },
+    {
+      "ym": "2022-02",
+      "cases": {
+        "layer": 0,
+        "native": 5,
+        "quail": 0,
+        "broiler": 0,
+        "waterfowl": 2,
+        "other": 0
+      },
+      "culled": {
+        "layer": 0,
+        "native": 57796,
+        "quail": 0,
+        "broiler": 0,
+        "waterfowl": 4260,
+        "other": 0
+      }
+    },
+    {
+      "ym": "2022-03",
+      "cases": {
+        "layer": 0,
+        "native": 4,
+        "quail": 0,
+        "broiler": 0,
+        "waterfowl": 0,
+        "other": 0
+      },
+      "culled": {
+        "layer": 0,
+        "native": 42644,
+        "quail": 0,
+        "broiler": 0,
+        "waterfowl": 0,
+        "other": 0
+      }
+    },
+    {
+      "ym": "2022-04",
+      "cases": {
+        "layer": 0,
+        "native": 0,
+        "quail": 0,
+        "broiler": 0,
+        "waterfowl": 0,
+        "other": 1
+      },
+      "culled": {
+        "layer": 0,
+        "native": 0,
+        "quail": 0,
+        "broiler": 0,
+        "waterfowl": 0,
+        "other": 329
+      }
+    },
+    {
+      "ym": "2022-05",
+      "cases": {
+        "layer": 0,
+        "native": 0,
+        "quail": 0,
+        "broiler": 0,
+        "waterfowl": 0,
+        "other": 0
+      },
+      "culled": {
+        "layer": 0,
+        "native": 0,
+        "quail": 0,
+        "broiler": 0,
+        "waterfowl": 0,
+        "other": 0
+      }
+    },
+    {
+      "ym": "2022-06",
+      "cases": {
+        "layer": 0,
+        "native": 1,
+        "quail": 0,
+        "broiler": 0,
+        "waterfowl": 0,
+        "other": 0
+      },
+      "culled": {
+        "layer": 0,
+        "native": 12210,
+        "quail": 0,
+        "broiler": 0,
+        "waterfowl": 0,
+        "other": 0
+      }
+    },
+    {
+      "ym": "2022-07",
+      "cases": {
+        "layer": 2,
+        "native": 0,
+        "quail": 0,
+        "broiler": 0,
+        "waterfowl": 0,
+        "other": 0
+      },
+      "culled": {
+        "layer": 13623,
+        "native": 0,
+        "quail": 0,
+        "broiler": 0,
+        "waterfowl": 0,
+        "other": 0
+      }
+    },
+    {
+      "ym": "2022-08",
+      "cases": {
+        "layer": 0,
+        "native": 1,
+        "quail": 0,
+        "broiler": 0,
+        "waterfowl": 0,
+        "other": 0
+      },
+      "culled": {
+        "layer": 0,
+        "native": 5983,
+        "quail": 0,
+        "broiler": 0,
+        "waterfowl": 0,
+        "other": 0
+      }
+    },
+    {
+      "ym": "2022-09",
+      "cases": {
+        "layer": 1,
+        "native": 0,
+        "quail": 0,
+        "broiler": 0,
+        "waterfowl": 0,
+        "other": 0
+      },
+      "culled": {
+        "layer": 5670,
+        "native": 0,
+        "quail": 0,
+        "broiler": 0,
+        "waterfowl": 0,
+        "other": 0
+      }
+    },
+    {
+      "ym": "2022-10",
+      "cases": {
+        "layer": 0,
+        "native": 0,
+        "quail": 0,
+        "broiler": 0,
+        "waterfowl": 1,
+        "other": 0
+      },
+      "culled": {
+        "layer": 0,
+        "native": 0,
+        "quail": 0,
+        "broiler": 0,
+        "waterfowl": 0,
+        "other": 0
+      }
+    },
+    {
+      "ym": "2022-11",
+      "cases": {
+        "layer": 0,
+        "native": 0,
+        "quail": 0,
+        "broiler": 0,
+        "waterfowl": 5,
+        "other": 0
+      },
+      "culled": {
+        "layer": 0,
+        "native": 0,
+        "quail": 0,
+        "broiler": 0,
+        "waterfowl": 37223,
+        "other": 0
+      }
+    },
+    {
+      "ym": "2022-12",
+      "cases": {
+        "layer": 4,
+        "native": 8,
+        "quail": 2,
+        "broiler": 0,
+        "waterfowl": 7,
+        "other": 0
+      },
+      "culled": {
+        "layer": 64486,
+        "native": 99623,
+        "quail": 60233,
+        "broiler": 0,
+        "waterfowl": 32737,
+        "other": 0
+      }
+    },
+    {
+      "ym": "2023-01",
+      "cases": {
+        "layer": 3,
+        "native": 8,
+        "quail": 3,
+        "broiler": 0,
+        "waterfowl": 2,
+        "other": 0
+      },
+      "culled": {
+        "layer": 29076,
+        "native": 116779,
+        "quail": 193740,
+        "broiler": 0,
+        "waterfowl": 2412,
+        "other": 0
+      }
+    },
+    {
+      "ym": "2023-02",
+      "cases": {
+        "layer": 4,
+        "native": 6,
+        "quail": 0,
+        "broiler": 0,
+        "waterfowl": 0,
+        "other": 0
+      },
+      "culled": {
+        "layer": 90922,
+        "native": 115726,
+        "quail": 0,
+        "broiler": 0,
+        "waterfowl": 0,
+        "other": 0
+      }
+    },
+    {
+      "ym": "2023-03",
+      "cases": {
+        "layer": 3,
+        "native": 3,
+        "quail": 0,
+        "broiler": 0,
+        "waterfowl": 2,
+        "other": 1
+      },
+      "culled": {
+        "layer": 26763,
+        "native": 54121,
+        "quail": 0,
+        "broiler": 0,
+        "waterfowl": 1070,
+        "other": 313
+      }
+    },
+    {
+      "ym": "2023-04",
+      "cases": {
+        "layer": 0,
+        "native": 2,
+        "quail": 0,
+        "broiler": 0,
+        "waterfowl": 0,
+        "other": 1
+      },
+      "culled": {
+        "layer": 0,
+        "native": 12183,
+        "quail": 0,
+        "broiler": 0,
+        "waterfowl": 0,
+        "other": 74
+      }
+    },
+    {
+      "ym": "2023-05",
+      "cases": {
+        "layer": 0,
+        "native": 0,
+        "quail": 0,
+        "broiler": 0,
+        "waterfowl": 0,
+        "other": 0
+      },
+      "culled": {
+        "layer": 0,
+        "native": 0,
+        "quail": 0,
+        "broiler": 0,
+        "waterfowl": 0,
+        "other": 0
+      }
+    },
+    {
+      "ym": "2023-06",
+      "cases": {
+        "layer": 0,
+        "native": 0,
+        "quail": 0,
+        "broiler": 0,
+        "waterfowl": 0,
+        "other": 0
+      },
+      "culled": {
+        "layer": 0,
+        "native": 0,
+        "quail": 0,
+        "broiler": 0,
+        "waterfowl": 0,
+        "other": 0
+      }
+    },
+    {
+      "ym": "2023-07",
+      "cases": {
+        "layer": 0,
+        "native": 2,
+        "quail": 0,
+        "broiler": 0,
+        "waterfowl": 1,
+        "other": 0
+      },
+      "culled": {
+        "layer": 0,
+        "native": 31026,
+        "quail": 0,
+        "broiler": 0,
+        "waterfowl": 945,
+        "other": 0
+      }
+    },
+    {
+      "ym": "2023-08",
+      "cases": {
+        "layer": 0,
+        "native": 1,
+        "quail": 1,
+        "broiler": 0,
+        "waterfowl": 0,
+        "other": 0
+      },
+      "culled": {
+        "layer": 0,
+        "native": 36639,
+        "quail": 65524,
+        "broiler": 0,
+        "waterfowl": 0,
+        "other": 0
+      }
+    },
+    {
+      "ym": "2023-09",
+      "cases": {
+        "layer": 0,
+        "native": 0,
+        "quail": 0,
+        "broiler": 0,
+        "waterfowl": 0,
+        "other": 0
+      },
+      "culled": {
+        "layer": 0,
+        "native": 0,
+        "quail": 0,
+        "broiler": 0,
+        "waterfowl": 0,
+        "other": 0
+      }
+    },
+    {
+      "ym": "2023-10",
+      "cases": {
+        "layer": 0,
+        "native": 1,
+        "quail": 1,
+        "broiler": 0,
+        "waterfowl": 0,
+        "other": 0
+      },
+      "culled": {
+        "layer": 0,
+        "native": 18817,
+        "quail": 35640,
+        "broiler": 0,
+        "waterfowl": 0,
+        "other": 0
+      }
+    },
+    {
+      "ym": "2023-11",
+      "cases": {
+        "layer": 1,
+        "native": 0,
+        "quail": 0,
+        "broiler": 0,
+        "waterfowl": 0,
+        "other": 0
+      },
+      "culled": {
+        "layer": 15374,
+        "native": 0,
+        "quail": 0,
+        "broiler": 0,
+        "waterfowl": 0,
+        "other": 0
+      }
+    },
+    {
+      "ym": "2023-12",
+      "cases": {
+        "layer": 0,
+        "native": 1,
+        "quail": 0,
+        "broiler": 1,
+        "waterfowl": 2,
+        "other": 0
+      },
+      "culled": {
+        "layer": 0,
+        "native": 11449,
+        "quail": 0,
+        "broiler": 20117,
+        "waterfowl": 9042,
+        "other": 0
+      }
+    },
+    {
+      "ym": "2024-01",
+      "cases": {
+        "layer": 0,
+        "native": 2,
+        "quail": 0,
+        "broiler": 0,
+        "waterfowl": 3,
+        "other": 0
+      },
+      "culled": {
+        "layer": 0,
+        "native": 23015,
+        "quail": 0,
+        "broiler": 0,
+        "waterfowl": 2423,
+        "other": 0
+      }
+    },
+    {
+      "ym": "2024-02",
+      "cases": {
+        "layer": 0,
+        "native": 8,
+        "quail": 0,
+        "broiler": 2,
+        "waterfowl": 2,
+        "other": 0
+      },
+      "culled": {
+        "layer": 0,
+        "native": 109473,
+        "quail": 0,
+        "broiler": 38851,
+        "waterfowl": 4133,
+        "other": 0
+      }
+    },
+    {
+      "ym": "2024-03",
+      "cases": {
+        "layer": 3,
+        "native": 8,
+        "quail": 0,
+        "broiler": 1,
+        "waterfowl": 0,
+        "other": 0
+      },
+      "culled": {
+        "layer": 61241,
+        "native": 102462,
+        "quail": 0,
+        "broiler": 28460,
+        "waterfowl": 0,
+        "other": 0
+      }
+    },
+    {
+      "ym": "2024-04",
+      "cases": {
+        "layer": 0,
+        "native": 1,
+        "quail": 0,
+        "broiler": 0,
+        "waterfowl": 0,
+        "other": 0
+      },
+      "culled": {
+        "layer": 0,
+        "native": 16825,
+        "quail": 0,
+        "broiler": 0,
+        "waterfowl": 0,
+        "other": 0
+      }
+    },
+    {
+      "ym": "2024-05",
+      "cases": {
+        "layer": 0,
+        "native": 0,
+        "quail": 0,
+        "broiler": 0,
+        "waterfowl": 1,
+        "other": 0
+      },
+      "culled": {
+        "layer": 0,
+        "native": 0,
+        "quail": 0,
+        "broiler": 0,
+        "waterfowl": 35,
+        "other": 0
+      }
+    },
+    {
+      "ym": "2024-06",
+      "cases": {
+        "layer": 0,
+        "native": 0,
+        "quail": 0,
+        "broiler": 2,
+        "waterfowl": 0,
+        "other": 0
+      },
+      "culled": {
+        "layer": 0,
+        "native": 0,
+        "quail": 0,
+        "broiler": 43602,
+        "waterfowl": 0,
+        "other": 0
+      }
+    },
+    {
+      "ym": "2024-07",
+      "cases": {
+        "layer": 0,
+        "native": 0,
+        "quail": 0,
+        "broiler": 0,
+        "waterfowl": 0,
+        "other": 0
+      },
+      "culled": {
+        "layer": 0,
+        "native": 0,
+        "quail": 0,
+        "broiler": 0,
+        "waterfowl": 0,
+        "other": 0
+      }
+    },
+    {
+      "ym": "2024-08",
+      "cases": {
+        "layer": 0,
+        "native": 0,
+        "quail": 1,
+        "broiler": 0,
+        "waterfowl": 0,
+        "other": 0
+      },
+      "culled": {
+        "layer": 0,
+        "native": 0,
+        "quail": 34236,
+        "broiler": 0,
+        "waterfowl": 0,
+        "other": 0
+      }
+    },
+    {
+      "ym": "2024-09",
+      "cases": {
+        "layer": 0,
+        "native": 0,
+        "quail": 0,
+        "broiler": 0,
+        "waterfowl": 0,
+        "other": 0
+      },
+      "culled": {
+        "layer": 0,
+        "native": 0,
+        "quail": 0,
+        "broiler": 0,
+        "waterfowl": 0,
+        "other": 0
+      }
+    },
+    {
+      "ym": "2024-10",
+      "cases": {
+        "layer": 1,
+        "native": 0,
+        "quail": 0,
+        "broiler": 0,
+        "waterfowl": 1,
+        "other": 0
+      },
+      "culled": {
+        "layer": 58480,
+        "native": 0,
+        "quail": 0,
+        "broiler": 0,
+        "waterfowl": 1478,
+        "other": 0
+      }
+    },
+    {
+      "ym": "2024-11",
+      "cases": {
+        "layer": 0,
+        "native": 0,
+        "quail": 0,
+        "broiler": 0,
+        "waterfowl": 0,
+        "other": 0
+      },
+      "culled": {
+        "layer": 0,
+        "native": 0,
+        "quail": 0,
+        "broiler": 0,
+        "waterfowl": 0,
+        "other": 0
+      }
+    },
+    {
+      "ym": "2024-12",
+      "cases": {
+        "layer": 1,
+        "native": 3,
+        "quail": 0,
+        "broiler": 0,
+        "waterfowl": 1,
+        "other": 0
+      },
+      "culled": {
+        "layer": 13645,
+        "native": 35085,
+        "quail": 0,
+        "broiler": 0,
+        "waterfowl": 108,
+        "other": 0
+      }
+    },
+    {
+      "ym": "2025-01",
+      "cases": {
+        "layer": 6,
+        "native": 5,
+        "quail": 0,
+        "broiler": 0,
+        "waterfowl": 1,
+        "other": 0
+      },
+      "culled": {
+        "layer": 243943,
+        "native": 56856,
+        "quail": 0,
+        "broiler": 0,
+        "waterfowl": 402,
+        "other": 0
+      }
+    },
+    {
+      "ym": "2025-02",
+      "cases": {
+        "layer": 0,
+        "native": 1,
+        "quail": 1,
+        "broiler": 0,
+        "waterfowl": 1,
+        "other": 0
+      },
+      "culled": {
+        "layer": 0,
+        "native": 28441,
+        "quail": 64300,
+        "broiler": 0,
+        "waterfowl": 544,
+        "other": 0
+      }
+    },
+    {
+      "ym": "2025-03",
+      "cases": {
+        "layer": 0,
+        "native": 1,
+        "quail": 0,
+        "broiler": 0,
+        "waterfowl": 0,
+        "other": 0
+      },
+      "culled": {
+        "layer": 0,
+        "native": 13486,
+        "quail": 0,
+        "broiler": 0,
+        "waterfowl": 0,
+        "other": 0
+      }
+    },
+    {
+      "ym": "2025-04",
+      "cases": {
+        "layer": 0,
+        "native": 0,
+        "quail": 0,
+        "broiler": 0,
+        "waterfowl": 0,
+        "other": 0
+      },
+      "culled": {
+        "layer": 0,
+        "native": 0,
+        "quail": 0,
+        "broiler": 0,
+        "waterfowl": 0,
+        "other": 0
+      }
+    },
+    {
+      "ym": "2025-05",
+      "cases": {
+        "layer": 0,
+        "native": 0,
+        "quail": 0,
+        "broiler": 0,
+        "waterfowl": 0,
+        "other": 0
+      },
+      "culled": {
+        "layer": 0,
+        "native": 0,
+        "quail": 0,
+        "broiler": 0,
+        "waterfowl": 0,
+        "other": 0
+      }
+    },
+    {
+      "ym": "2025-06",
+      "cases": {
+        "layer": 0,
+        "native": 0,
+        "quail": 0,
+        "broiler": 0,
+        "waterfowl": 0,
+        "other": 0
+      },
+      "culled": {
+        "layer": 0,
+        "native": 0,
+        "quail": 0,
+        "broiler": 0,
+        "waterfowl": 0,
+        "other": 0
+      }
+    },
+    {
+      "ym": "2025-07",
+      "cases": {
+        "layer": 0,
+        "native": 0,
+        "quail": 0,
+        "broiler": 0,
+        "waterfowl": 1,
+        "other": 0
+      },
+      "culled": {
+        "layer": 0,
+        "native": 0,
+        "quail": 0,
+        "broiler": 0,
+        "waterfowl": 2616,
+        "other": 0
+      }
+    },
+    {
+      "ym": "2025-08",
+      "cases": {
+        "layer": 0,
+        "native": 0,
+        "quail": 2,
+        "broiler": 0,
+        "waterfowl": 0,
+        "other": 0
+      },
+      "culled": {
+        "layer": 0,
+        "native": 0,
+        "quail": 173383,
+        "broiler": 0,
+        "waterfowl": 0,
+        "other": 0
+      }
+    },
+    {
+      "ym": "2025-09",
+      "cases": {
+        "layer": 1,
+        "native": 0,
+        "quail": 0,
+        "broiler": 0,
+        "waterfowl": 0,
+        "other": 0
+      },
+      "culled": {
+        "layer": 13375,
+        "native": 0,
+        "quail": 0,
+        "broiler": 0,
+        "waterfowl": 0,
+        "other": 0
+      }
+    },
+    {
+      "ym": "2025-10",
+      "cases": {
+        "layer": 0,
+        "native": 0,
+        "quail": 1,
+        "broiler": 0,
+        "waterfowl": 0,
+        "other": 0
+      },
+      "culled": {
+        "layer": 0,
+        "native": 0,
+        "quail": 118986,
+        "broiler": 0,
+        "waterfowl": 0,
+        "other": 0
+      }
+    },
+    {
+      "ym": "2025-11",
+      "cases": {
+        "layer": 0,
+        "native": 0,
+        "quail": 0,
+        "broiler": 0,
+        "waterfowl": 0,
+        "other": 0
+      },
+      "culled": {
+        "layer": 0,
+        "native": 0,
+        "quail": 0,
+        "broiler": 0,
+        "waterfowl": 0,
+        "other": 0
+      }
+    },
+    {
+      "ym": "2025-12",
+      "cases": {
+        "layer": 1,
+        "native": 0,
+        "quail": 0,
+        "broiler": 0,
+        "waterfowl": 1,
+        "other": 0
+      },
+      "culled": {
+        "layer": 27347,
+        "native": 0,
+        "quail": 0,
+        "broiler": 0,
+        "waterfowl": 5267,
+        "other": 0
+      }
+    },
+    {
+      "ym": "2026-01",
+      "cases": {
+        "layer": 6,
+        "native": 0,
+        "quail": 0,
+        "broiler": 1,
+        "waterfowl": 0,
+        "other": 0
+      },
+      "culled": {
+        "layer": 139933,
+        "native": 0,
+        "quail": 0,
+        "broiler": 22374,
+        "waterfowl": 0,
+        "other": 0
+      }
+    },
+    {
+      "ym": "2026-02",
+      "cases": {
+        "layer": 1,
+        "native": 0,
+        "quail": 0,
+        "broiler": 0,
+        "waterfowl": 1,
+        "other": 0
+      },
+      "culled": {
+        "layer": 0,
+        "native": 0,
+        "quail": 0,
+        "broiler": 0,
+        "waterfowl": 1626,
+        "other": 0
+      }
+    },
+    {
+      "ym": "2026-03",
+      "cases": {
+        "layer": 1,
+        "native": 2,
+        "quail": 0,
+        "broiler": 0,
+        "waterfowl": 1,
+        "other": 0
+      },
+      "culled": {
+        "layer": 62314,
+        "native": 24954,
+        "quail": 0,
+        "broiler": 0,
+        "waterfowl": 883,
+        "other": 0
+      }
+    },
+    {
+      "ym": "2026-04",
+      "cases": {
+        "layer": 0,
+        "native": 0,
+        "quail": 1,
+        "broiler": 0,
+        "waterfowl": 0,
+        "other": 0
+      },
+      "culled": {
+        "layer": 0,
+        "native": 0,
+        "quail": 78180,
+        "broiler": 0,
+        "waterfowl": 0,
+        "other": 0
+      }
+    },
+    {
+      "ym": "2026-05",
+      "cases": {
+        "layer": 0,
+        "native": 0,
+        "quail": 0,
+        "broiler": 0,
+        "waterfowl": 0,
+        "other": 0
+      },
+      "culled": {
+        "layer": 0,
+        "native": 0,
+        "quail": 0,
+        "broiler": 0,
+        "waterfowl": 0,
+        "other": 0
+      }
+    },
+    {
+      "ym": "2026-06",
+      "cases": {
+        "layer": 0,
+        "native": 0,
+        "quail": 1,
+        "broiler": 0,
+        "waterfowl": 0,
+        "other": 0
+      },
+      "culled": {
+        "layer": 0,
+        "native": 0,
+        "quail": 100278,
+        "broiler": 0,
+        "waterfowl": 0,
+        "other": 0
+      }
+    },
+    {
+      "ym": "2026-07",
+      "cases": {
+        "layer": 0,
+        "native": 0,
+        "quail": 0,
+        "broiler": 0,
+        "waterfowl": 0,
+        "other": 0
+      },
+      "culled": {
+        "layer": 0,
+        "native": 0,
+        "quail": 0,
+        "broiler": 0,
+        "waterfowl": 0,
+        "other": 0
+      }
+    },
+    {
+      "ym": "2026-08",
+      "cases": {
+        "layer": 0,
+        "native": 0,
+        "quail": 0,
+        "broiler": 0,
+        "waterfowl": 0,
+        "other": 0
+      },
+      "culled": {
+        "layer": 0,
+        "native": 0,
+        "quail": 0,
+        "broiler": 0,
+        "waterfowl": 0,
+        "other": 0
+      }
+    },
+    {
+      "ym": "2026-09",
+      "cases": {
+        "layer": 0,
+        "native": 0,
+        "quail": 0,
+        "broiler": 0,
+        "waterfowl": 0,
+        "other": 1
+      },
+      "culled": {
+        "layer": 0,
+        "native": 0,
+        "quail": 0,
+        "broiler": 0,
+        "waterfowl": 0,
+        "other": 2616
+      }
+    },
+    {
+      "ym": "2026-10",
+      "cases": {
+        "layer": 0,
+        "native": 0,
+        "quail": 1,
+        "broiler": 0,
+        "waterfowl": 1,
+        "other": 0
+      },
+      "culled": {
+        "layer": 0,
+        "native": 0,
+        "quail": 48977,
+        "broiler": 0,
+        "waterfowl": 735,
+        "other": 0
+      }
+    },
+    {
+      "ym": "2026-11",
+      "cases": {
+        "layer": 0,
+        "native": 0,
+        "quail": 0,
+        "broiler": 0,
+        "waterfowl": 0,
+        "other": 0
+      },
+      "culled": {
+        "layer": 0,
+        "native": 0,
+        "quail": 0,
+        "broiler": 0,
+        "waterfowl": 0,
+        "other": 0
+      }
+    },
+    {
+      "ym": "2026-12",
+      "cases": {
+        "layer": 0,
+        "native": 1,
+        "quail": 1,
+        "broiler": 0,
+        "waterfowl": 0,
+        "other": 0
+      },
+      "culled": {
+        "layer": 0,
+        "native": 19673,
+        "quail": 104785,
+        "broiler": 0,
+        "waterfowl": 0,
+        "other": 0
+      }
+    }
+  ]
+}

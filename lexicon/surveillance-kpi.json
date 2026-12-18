@@ -1,9 +1,11 @@
 {
   "_meta": {
     "purpose": "監測儀表板頭條數字（策展種子）。每個數字帶 sourceId 對應 sources.json，供前端就地溯源。季度時間序列另由 build 從 xlsx『季度監測』分頁讀入合併。數字皆來自已查證之官方來源，非推估。含中英欄位供 i18n。",
-    "updated": "2026-12-17",
+    "updated": "2026-12-18",
     "asOf": "2026-09-30",
-    "note_zh": "全球與台灣的頭條數字仍為 2026 Q3 季報口徑（asOf 2026-09-30）；流行株嚴重度敘述於 2026-12-17 依 11 月哨兵快訊修正，該欄自帶日期說明。"
+    "note_zh": "全球與台灣人類病例的頭條數字仍為 2026 Q3 季報口徑（asOf 2026-09-30）；動物端 taiwan_poultry 自 2026-12-18 起改為每月更新，現為 2026-12-17 官方按月統計表口徑，另帶自身 asOf。流行株嚴重度敘述於 2026-12-17 依 11 月哨兵快訊修正。",
+    "asOf_note_zh": "_meta.asOf 指全球與人類病例口徑的資料截止日。動物端另以 taiwan_poultry.cumulative_as_of 為準，兩者更新節奏不同。",
+    "asOf_note_en": "_meta.asOf is the cutoff for the global and human-case figures. The animal side has its own cutoff in taiwan_poultry.cumulative_as_of and is updated on a different cycle."
   },
   "global": {
     "cumulative_human_cases": 1003,
@@ -24,16 +26,24 @@
     "sourceId": "tw_cdc_news"
   },
   "taiwan_poultry": {
-    "cumulative_outbreaks": 155,
-    "cumulative_as_of": "2026-08",
-    "cumulative_note_zh": "依防檢署111–115年各年度「確診及撲殺養禽場數統計表（按月）」自行逐月加總（111年11–12月26場＋112年50場＋113年41場＋114年23場＋115年1–8月15場）；先前引用之135例為115年1月底新聞稿數字，已過時。",
-    "cumulative_note_en": "Summed month-by-month from APHIA's official annual poultry-farm outbreak tables (2022 Nov-Dec 26 + 2023 50 + 2024 41 + 2025 23 + 2026 Jan-Aug 15). Supersedes the previously cited figure of 135, which was a news citation as of end-Jan 2026 and is now stale.",
+    "cumulative_outbreaks": 160,
+    "cumulative_as_of": "2026-12-17",
+    "cumulative_note_zh": "依防檢署111–115年各年度「確診及撲殺養禽場數統計表（按月）」自行逐月加總（111年11–12月26場＋112年50場＋113年41場＋114年23場＋115年20場）。115年與114年數字於 2026-12-18 自官方 PDF（更新日期115.12.17／114.12.27）逐月重新核對；112–114年年度合計另經115年「確診高病原性禽流感防疫處置表」備註欄交叉確認。先前引用之135例為115年1月底新聞稿數字、155場為統計至115年8月之版本，均已過時。",
+    "cumulative_note_en": "Summed month by month from APHIA annual tables of confirmed and culled poultry farms (Nov-Dec 2022: 26 + 2023: 50 + 2024: 41 + 2025: 23 + 2026: 20). The 2026 and 2025 figures were re-checked line by line against the official PDFs on 18 December 2026 (tables updated 17 Dec 2026 and 27 Dec 2025); the 2023-2025 annual totals were cross-checked against the footnote of the 2026 case-handling table. Supersedes the earlier figures of 135 (a news citation from late January 2026) and 155 (the version through August 2026).",
     "since": "2022-11",
+    "count_basis_zh": "官方按月統計表以「採樣日期」歸月，與本平台月度快訊依公告／判定日記錄的月份可能相差一個月。例：屏東鹽埔鵪鶉場採樣 2026-10-30、判定 11-02，官方計入 10 月，本平台 11 月快訊則記為 11 月事件。引用單月場數時一律以官方表為準。另：民眾自家飼養家禽與屠宰場案例不列入本表（115年各為 1 例、9 例）。",
+    "count_basis_en": "The official monthly table assigns a farm to its month of sampling, which can differ by one month from this platform's monthly bulletins, which record the announcement or confirmation date. For example the Yanpu quail farm in Pingtung was sampled on 30 October 2026 and confirmed on 2 November, so the official table counts it in October while our November bulletin treated it as a November event. Monthly counts always follow the official table. Backyard-flock and slaughterhouse cases are excluded from the table (one and nine respectively in 2026).",
+    "current_season_outbreaks": 5,
+    "current_season_label_zh": "2026-09～12-17",
+    "current_season_label_en": "Sep–17 Dec 2026",
+    "current_season_as_of": "2026-12-17",
+    "current_season_note_zh": "本流行季迄今 5 場：9 月 1 場（桃園大園珍珠雞，撲殺 2,616）、10 月 2 場（桃園大園肉鵝 735；屏東鹽埔鵪鶉 48,977）、11 月 0 場、12 月 2 場（雲林斗南紅羽土雞 19,673；彰化竹塘鵪鶉 104,785）。4 個月月均 1.25 場，低於上一完整流行季之月均 2.25 場，未達預警 L2 門檻（單月 5 場）。",
+    "current_season_note_en": "Five farms so far this season: one in September (guinea fowl, Dayuan, Taoyuan; 2,616 culled), two in October (goose, Dayuan 735; quail, Yanpu, Pingtung 48,977), none in November and two in December (native chicken, Dounan, Yunlin 19,673; quail, Zhutang, Changhua 104,785). A mean of 1.25 per month over four months, below the 2.25 mean of the last complete season and short of the L2 alert threshold of five in a month.",
     "season_outbreaks": 18,
     "season_label_zh": "2025-09～2026-04",
     "season_label_en": "Sep 2025–Apr 2026",
-    "season_note_zh": "最近一個完整流行季：114年9–12月4場＋115年1–4月14場，依防檢署按月統計表加總。",
-    "season_note_en": "Latest complete epidemic season, summed from APHIA's monthly tables: Sep-Dec 2025 (4) + Jan-Apr 2026 (14).",
+    "season_note_zh": "最近一個完整流行季，作為預警動物端門檻之月均基準：114年9–12月4場＋115年1–4月14場，依防檢署按月統計表加總，月均 2.25 場。",
+    "season_note_en": "The latest complete epidemic season, used as the monthly baseline for the animal-side alert thresholds: Sep-Dec 2025 (4) + Jan-Apr 2026 (14), summed from APHIA monthly tables, a mean of 2.25 per month.",
     "season_window_zh": "12–3 月",
     "season_window_en": "Dec–Mar",
     "sourceId": "moa_aphia"
