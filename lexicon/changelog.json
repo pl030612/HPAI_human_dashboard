@@ -5,7 +5,7 @@
   },
   "entries": [
     {
-      "hash": "",
+      "hash": "0043dd7",
       "date": "2026-12-18",
       "field_zh": "逐案來源 CSV・納入版控",
       "field_en": "Case-level source CSV · now version-controlled",
@@ -17,7 +17,7 @@
       "summary_en": "The case-level source behind the poultry chart lived only in a local folder outside the repository, so outside readers could not audit it. The build now writes a de-identified public copy into source-data/ in the repository; because it and poultry.json come from the same master file in the same build, the committed CSV always matches the chart as published. On de-identification: 261 rows in the master file carry a farm registration number and coordinates to six decimal places (about 0.1 m), which identify and locate individual farms and are not in the official public PDFs (they were filled in from a separate internal file). The public copy therefore drops five columns - registration number and the four coordinate columns - leaving 24 of 29. Everything kept (sampling, confirmation, culling and disinfection dates, county, township, species, subtype, housing type, report route, birds culled, handling notes) is already public in the official PDFs. Verified: re-running poultry.mjs on the public copy reproduces the identical month series, farm counts and culled totals, so de-identification costs nothing in reproducibility. One further catch: dropping columns was not enough. Free-text fields (data notes, fill-in source) embed coordinates and registration numbers inside sentences, so the retained content is also masked: coordinate-shaped numbers (latitude 21-26 or longitude 119-123 with four or more decimals) become a coordinate-removed marker, and registration numbers (an uppercase letter followed by five digits) become a registration-removed marker. The build reports how many cells it masked, currently one cell containing four such strings, and the committed copy was scanned to confirm nothing remains."
     },
     {
-      "hash": "",
+      "hash": "0043dd7",
       "date": "2026-12-18",
       "field_zh": "資料版本紀錄・顯示筆數",
       "field_en": "Change history · entries shown",
